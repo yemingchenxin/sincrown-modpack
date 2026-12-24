@@ -1,7 +1,6 @@
 // KubeJS 2101 · server lifecycle and event bus, not a per-tick poll.
 (() => {
   const WorldData = Java.loadClass('com.sincrown.data.SinWorldData')
-  const Path = Java.loadClass('com.sincrown.sin.SinType')
   const Player = Java.loadClass('net.minecraft.server.level.ServerPlayer')
   const Chat = Java.loadClass('net.minecraft.network.chat.Component')
   const Started = Java.loadClass('net.neoforged.neoforge.event.server.ServerStartedEvent')
@@ -12,16 +11,16 @@
   const Resonance = Java.loadClass('com.sincrown.api.event.SinResonanceEvent')
   const notices = [ '', '',
     '§5【初蚀 · II】§d第一顶罪冕沉入暮色。花环中投下钻石，森林已听见你们的脚步。',
-    '§6【双冕 · III】§e第二道裂痕横贯长夜。把两枚印记留在身侧，向最后的圣殿进军。',
+    '§6【双冕 · III】§e第二道裂痕横贯长夜。把两枚印记留在身侧，向下一座圣殿进军。',
     '§4【蚀天 · IV】§c天穹已无退路。八方灾厄睁开眼睛，去写下凡人的终章。' ]
 
   function refresh(server, oldTier) {
     const state = WorldData.get(server)
     const tier = state.tier()
-    const clears = state.cleared()
-    const all = clears.contains(Path.ENVY) && clears.contains(Path.GREED) && clears.contains(Path.WRATH)
+    // SinWorldData stores distinct clears. Match Milestones.world, including Gluttony.
+    const threeCrowns = state.cleared().size() >= 3
     const saved = server.persistentData
-    saved.putBoolean('scPackCataclysm', all || tier >= 4)
+    saved.putBoolean('scPackCataclysm', threeCrowns || tier >= 4)
     server.runCommandSilent('function sincrown_pack:sync_tier')
     for (let n = 2; n <= 4 && n <= tier; n++) {
       const key = 'scPackAnnounced' + n

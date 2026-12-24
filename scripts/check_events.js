@@ -20,8 +20,8 @@ function scenario(installed) {
   const player = new Player('hero')
   const env = {
     Java: {loadClass: n => ({
-      SinWorldData: { get: () => ({tier: () => tier, cleared: () => ({contains: p => wins.includes(p)})}) },
-      SinType: {ENVY:1,GREED:2,WRATH:3}, Component:{literal: s => s}, ServerPlayer:Player
+      SinWorldData: { get: () => ({tier: () => tier, cleared: () => ({size: () => new Set(wins).size})}) },
+      Component:{literal: s => s}, ServerPlayer:Player
     }[n.split('.').pop()] || n.split('.').pop())},
     NativeEvents: {onEvent: (name, fn) => { callbacks[name] = fn }},
     Text: {of: x=>x}, Item:{of: (id,count=1)=>({id,count})}, Platform: { isLoaded: id => installed || id === 'ftbquests' },
@@ -45,7 +45,10 @@ function scenario(installed) {
   if (!installed) {assert.equal(callbacks.item,undefined);callbacks.recipes({});return}
   assert(locked(callbacks.block));change(2);assert(!locked(callbacks.EntityTravelToDimensionEvent));assert(locked(callbacks.item))
   change(4);assert(!locked(callbacks.item));change(1);assert(locked(callbacks.item));assert(locked(callbacks.EntityTravelToDimensionEvent))
-  wins=[1,2,3];callbacks.SinDimensionClearEvent({getServer:()=>server,getOldTier:()=>tier});assert(!locked(callbacks.block))
+  for (wins of [['envy','gluttony'], ['envy','wrath','gluttony'], ['envy','greed','wrath']]) {
+    callbacks.SinDimensionClearEvent({getServer:()=>server,getOldTier:()=>tier})
+    assert.equal(locked(callbacks.block),wins.length===2)
+  }
   change(4);assert.equal(announcements.length,3)
   commands.length=0
   const cast=(triple,phase)=>callbacks.SinResonanceEvent({isTrinity:()=>triple,getPhase:()=>phase,getPlayers:()=>[player,new Player('offline')]})

@@ -7,7 +7,7 @@ if (Platform.isLoaded('cataclysm')) {
   const blocks = altars.map(id => 'cataclysm:' + id)
   const stop = e => {
     if (e.server.persistentData.getBoolean('scPackCataclysm')) return
-    e.player.displayClientMessage(Text.of('§c灾厄仍在沉睡：先通关三罪，或将世界堕落位阶升至 IV。'), true)
+    e.player.displayClientMessage(Text.of('§c灾厄仍在沉睡：先通关任意三个不同罪域，或将世界堕落位阶升至 IV。'), true)
     e.cancel()
   }
   BlockEvents.rightClicked(e => {

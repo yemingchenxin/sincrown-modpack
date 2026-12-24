@@ -7,7 +7,7 @@ sys.dont_write_bytecode=True
 from fetch_mods import ROOT, OVR, MODS, MAN, LOCK, digest, tomllib, client_config
 from audit_keys import audit
 
-JAR=MODS/'sincrown-0.4.1.jar'
+JAR=MODS/MAN['groups']['core'][0]['filename']
 SOURCE=ROOT.parent/'sincrown/build/libs'/JAR.name
 PACK=OVR/'config/paxi/datapacks/sincrown_eclipse_pack'
 Q=OVR/'config/ftbquests/quests'
@@ -58,7 +58,8 @@ def configs():
         if side=='server':
             check(p.read_bytes()==(OVR/'defaultconfigs'/p.name).read_bytes(),'server config drift')
             target=dict(bossHealthMultiplier=1.6,bossDamageMultiplier=1.25,bossHealthCap=8192,
-                        envyEssenceScale=1.0,greedWealthScale=1.0,wrathPowerScale=1.0)
+                        envyEssenceScale=1.0,greedWealthScale=1.0,wrathPowerScale=1.0,
+                        karmaPassiveScale=1.0,gluttonyPowerScale=1.0,gluttonyMaxScale=3.2)
             check(target.items()<=vals.items(),'pack balance drift')
         else:check(vals.get('procFeedEnabled') is True,'proc feed disabled')
     print(f"PASS config: {len(limits['server'])} server + {len(limits['client'])} client keys, bytecode types/ranges/enum, defaultconfigs identical")
@@ -85,7 +86,7 @@ def quests():
     check(all(re.fullmatch('[0-7][0-9A-F]{15}',k) and int(k,16)>0 for k in allids),'invalid ID')
     for k,ds in deps.items():check(set(ds)<=deps.keys(),(k,ds))
     list(TopologicalSorter(deps).static_order())
-    check({'sincrown:'+s for s in 'faceless_mimic gilded_sovereign blood_furnace_behemoth two_crowns three_crowns tri_sin_resonance'.split()}<=adv,'missing milestone')
+    check({'sincrown:'+s for s in 'faceless_mimic gilded_sovereign blood_furnace_behemoth enter_banquet three_feast_seals star_eater_beelzebub two_crowns three_crowns tri_sin_resonance'.split()}<=adv,'missing milestone')
     for res in adv:
         ns,name=res.split(':');resource='data/'+ns+'/advancement/'+name+'.json'
         if ns=='sincrown_pack':check((PACK/resource).is_file(),res)
@@ -102,7 +103,8 @@ def scripts(z):
         subprocess.run([node,'--check',str(f)],check=True)
         raw=read(f);calls.update(re.findall(r'Java\.loadClass\([\'\"]([\w.$]+)',raw))
         check(not re.search(r'\.hurt\s*\(',raw),f)
-    required={'com.sincrown.data.SinWorldData','com.sincrown.sin.SinType'}|{'com.sincrown.api.event.'+e for e in events}
+    required={'com.sincrown.data.SinWorldData'}|{'com.sincrown.api.event.'+e for e in events}
+    check(b'cleared' in z.read('com/sincrown/data/SinWorldData.class'),'missing world clears')
     check(required<=calls,required-calls)
     for cls in calls|{'com.sincrown.api.event.SinPathChangeEvent'}:
         if cls.startswith('com.sincrown.'): check(cls.replace('.','/')+'.class' in z.namelist(),cls)
@@ -250,7 +252,9 @@ def main():
     print('PASS JSON/mcmeta:',len(jsfiles),'TOML:',len(tf),tomllib.__name__)
     configs();audit();adv,items=quests()
     with zipfile.ZipFile(JAR) as z:
-        meta=tomllib.loads(z.read('META-INF/neoforge.mods.toml').decode());check(meta['mods'][0]['version']=='0.4.1','main mod version')
+        meta=tomllib.loads(z.read('META-INF/neoforge.mods.toml').decode())
+        mod=meta['mods'][0]
+        check(mod['modId']=='sincrown' and JAR.name==f"sincrown-{mod['version']}.jar",'main mod version')
         scripts(z);assets(z,adv,items)
     subprocess.run(['node',str(ROOT/'scripts/check_events.js')],check=True)
     dependencies();print('ALL STATIC CHECKS PASSED')

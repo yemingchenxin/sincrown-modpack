@@ -1,16 +1,16 @@
-# 整合包 v0.4.3 逐文件清单 · 罪冕 v0.4.1
+# 整合包 v2 逐文件清单 · 罪冕 v0.5.0
 
 导出时：56 个 JAR；37 个 Modrinth 主项 + 14 个依赖，FTB 官方 Maven 3 个，主模组本地 1 个。暮色森林 4.8.3345 本地 1 个，已内置两端，Sound Physics 为预发布选装。
-本清单对应组装后的本地工程。`dist/` 中的两个包附在 GitHub v0.4.3 发布页；`modrinth.index.json` 和其余外部依赖由脚本生成、下载。`.work/` 为本机临时目录，不参与交付。
+本清单对应组装后的本地工程。`dist/` 中的两个包附在 GitHub v2 发布页；`modrinth.index.json` 和其余外部依赖由脚本生成、下载。`.work/` 为本机临时目录，不参与交付。
 
-实测：指定虚拟环境导出、静态校验和 Node 事件模拟均退出 0，19 份工程 JSON/MCMeta、3 TOML、8 SNBT、5 KubeJS。5 章 53 任务、164 个唯一 ID、61 条有效依赖无环；19 个主模组引用（12 进度、5 物品、2 书籍标识），8 个标签路径及 82 项可选第三方引用。Node 事件模拟通过；客户端 56 个 JAR、服务端 48 个 JAR；两包各含一份暮色森林，SHA-256 相同，客户端 47 CDN + 9 直嵌；197 个模组键位、34 个原版键位，74 个世界操作键零冲突。未在实际游戏实例运行。
+实测：指定虚拟环境导出、静态校验和 Node 事件模拟均退出 0，19 份工程 JSON/MCMeta、3 TOML、8 SNBT、5 KubeJS。5 章 56 任务、173 个唯一 ID、64 条有效依赖无环；22 个主模组引用（15 进度、5 物品、2 书籍标识），8 个标签路径及 82 项可选第三方引用。Node 事件模拟通过；客户端 56 个 JAR、服务端 48 个 JAR；两包各含一份暮色森林，SHA-256 相同，客户端 47 CDN + 9 直嵌；197 个模组键位、34 个原版键位，74 个世界操作键零冲突。未在实际游戏实例运行。
 
 ## SHA-256
 
 - `twilightforest-1.21.1-4.8.3345-universal.jar`：`493da16d10210f9f53a3c33b3d8fcb4ae9b14016ee420d753c894562bd9aba35`
-- `sincrown-0.4.1.jar`：`2949e34de2ff4eceefa021ba16e426d2f9901e79e31046dad6a3065e19601406`
-- `SinCrown-Eclipse-Pack-0.4.3-server.zip`：`f58f8f4eb3d5c348d6d2639758b8355fba80a9f5b766f32481755dfc1162168e`
-- `SinCrown-Eclipse-Pack-0.4.3.mrpack`：`a800ea926d4ec9693b5f76b70038684f064fde4650d29d26f0a05ba079969ffa`
+- `sincrown-0.5.0.jar`：`1586b5fdeb13c3d124970a7cef6170c2efd071955fbbb96a12cd59801c313939`
+- `SinCrown-Eclipse-Pack-v2-server.zip`：`dd755b5d18386cbc8c3dce004e77fd77dc87f499f9464b3911b3068d6bdc5e8d`
+- `SinCrown-Eclipse-Pack-v2.mrpack`：`89da9c95330a79e11acff7e310a216c59e4c5f7500a702e48b8065a451193c66`
 
 ## 工程与产物（107）
 
@@ -18,8 +18,8 @@
 |---|---|
 |`.gitignore`|排除外部模组、缓存和导出物|
 |`BALANCING.md`|目标区间、经济与词缀调优|
-|`dist/SinCrown-Eclipse-Pack-0.4.3-server.zip`|服务端部署包|
-|`dist/SinCrown-Eclipse-Pack-0.4.3.mrpack`|客户端导入包|
+|`dist/SinCrown-Eclipse-Pack-v2-server.zip`|服务端部署包|
+|`dist/SinCrown-Eclipse-Pack-v2.mrpack`|客户端导入包|
 |`FILES.md`|逐文件清单及静态验收记录|
 |`manifests/keybindings.tsv`|全量字节码按键审计、上下文和预设对照|
 |`manifests/mods.json`|六组模组、来源、两端、用途和手动放置指引|
@@ -27,7 +27,7 @@
 |`modrinth.index.json`|启动器下载与端别索引|
 |`overrides/config/ftbquests/quests/chapter_groups.snbt`|默认章节组|
 |`overrides/config/ftbquests/quests/chapters/01_prologue_eclipse.snbt`|序章·蚀天启示|
-|`overrides/config/ftbquests/quests/chapters/02_three_crowns.snbt`|主线·三罪降临|
+|`overrides/config/ftbquests/quests/chapters/02_three_crowns.snbt`|主线·四域远征|
 |`overrides/config/ftbquests/quests/chapters/03_arcana_and_arms.snbt`|支线·秘法与神兵|
 |`overrides/config/ftbquests/quests/chapters/04_workshop_and_hearth.snbt`|支线·工坊与烟火|
 |`overrides/config/ftbquests/quests/chapters/05_twilight_and_cataclysm.snbt`|终章·异界与灾厄|
@@ -104,7 +104,7 @@
 |`overrides/mods/rhino-2101.2.7-build.85.jar`|KubeJS 脚本引擎 Rhino · both|
 |`overrides/mods/simplyswords-neoforge-1.70.2-1.21.1.jar`|异型武器与流派 · both|
 |`overrides/mods/SimplyTooltips-neoforge-0.1.5.jar`|神兵提示库 · both|
-|`overrides/mods/sincrown-0.4.1.jar`|世界堕落位阶、三罪与跨系技能 · both|
+|`overrides/mods/sincrown-0.5.0.jar`|世界堕落位阶、四罪与跨系技能 · both|
 |`overrides/mods/sodium-neoforge-0.8.15+mc1.21.1.jar`|区块渲染 · client|
 |`overrides/mods/sophisticatedbackpacks-1.21.1-3.26.27.2292.jar`|远征背包 · both|
 |`overrides/mods/sophisticatedcore-1.21.1-1.5.52.2544.jar`|精妙系列共享库 · both|

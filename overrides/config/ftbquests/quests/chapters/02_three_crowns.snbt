@@ -229,6 +229,73 @@
       shape: "diamond"
     },
     {
+      id: "5C040000000000D9",
+      x: 2.0,
+      y: 4.0,
+      dependencies: [
+        "5C040000000000C9"
+      ],
+      tasks: [
+        {
+          id: "5C040000000004C1",
+          type: "advancement",
+          advancement: "sincrown:enter_banquet"
+        }
+      ],
+      rewards: [
+        {
+          id: "5C040000000008A9",
+          type: "xp",
+          xp: 15
+        }
+      ]
+    },
+    {
+      id: "5C040000000000DA",
+      x: 4.0,
+      y: 4.0,
+      dependencies: [
+        "5C040000000000D9"
+      ],
+      tasks: [
+        {
+          id: "5C040000000004C2",
+          type: "advancement",
+          advancement: "sincrown:three_feast_seals"
+        }
+      ],
+      rewards: [
+        {
+          id: "5C040000000008AA",
+          type: "xp",
+          xp: 30
+        }
+      ]
+    },
+    {
+      id: "5C040000000000DB",
+      x: 6.0,
+      y: 4.0,
+      dependencies: [
+        "5C040000000000DA"
+      ],
+      tasks: [
+        {
+          id: "5C040000000004C3",
+          type: "advancement",
+          advancement: "sincrown:star_eater_beelzebub"
+        }
+      ],
+      rewards: [
+        {
+          id: "5C040000000008AB",
+          type: "xp",
+          xp: 90
+        }
+      ],
+      shape: "diamond"
+    },
+    {
       id: "5C040000000000D3",
       x: 8.0,
       y: 0.0,
@@ -277,7 +344,7 @@
     {
       id: "5C040000000000D5",
       x: 2.0,
-      y: 4.0,
+      y: 6.0,
       dependencies: [
         "5C040000000000C9"
       ],
@@ -298,7 +365,7 @@
     {
       id: "5C040000000000D6",
       x: 4.0,
-      y: 4.0,
+      y: 6.0,
       dependencies: [
         "5C040000000000D5"
       ],
@@ -319,7 +386,7 @@
     {
       id: "5C040000000000D7",
       x: 6.0,
-      y: 4.0,
+      y: 6.0,
       dependencies: [
         "5C040000000000D6"
       ],
