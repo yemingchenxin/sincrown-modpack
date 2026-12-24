@@ -1,12 +1,14 @@
-# 罪冕：蚀天 · SinCrown: Eclipse Pack v0.4.1
+# 罪冕：蚀天 · SinCrown: Eclipse Pack v0.4.3
 
-[下载整合包 v0.4.1](https://github.com/yemingchenxin/sincrown-modpack/releases/tag/v0.4.1) · 整合包版本 `0.4.1`，内置新版罪冕 `0.4.0`。HMCL 联机双方都导入 `.mrpack`，只有独立开服才用 `-server.zip`。GitHub 自动生成的 Source code 不是启动器安装包。
+[下载整合包 v0.4.3](https://github.com/yemingchenxin/sincrown-modpack/releases/tag/v0.4.3) · 整合包版本 `0.4.3`，内置新版罪冕 `0.4.1`。HMCL 联机双方都导入 `.mrpack`，只有独立开服才用 `-server.zip`。GitHub 自动生成的 Source code 不是启动器安装包。
+
+本版沿用 Refined Storage 2.0.10，更新主模组 HUD 和音效。客户端可在 `config/sincrown-client.toml` 调整 `hudScale`（0.5–1.5）和 `hudOpacity`（0.2–1），独立切换技能栏、目标面板、横幅、脉冲与被动快报。小屏幕会自动限制放大比例。联机双方请同步更新。
 
 Minecraft **1.21.1** · NeoForge **21.1.268** · 64 位 **Java 21**。一至四人，三域任选顺序。世界堕落位阶决定主线；任务书记录经历，不要求先做支线。建议先用新世界，客户端起步分配 6–8 GiB 堆内存。
 
 ## 直接开始
 
-1. 在 Prism Launcher 创建实例 → 导入；Modrinth App 创建实例 → 从文件导入；PCL2 / HMCL 使用支持 Modrinth 格式的版本，将 `dist/SinCrown-Eclipse-Pack-0.4.1.mrpack` 拖入或选择导入整合包。选择 Java 21。**当前脚本默认导出 47 个 CDN 下载项，内嵌 9 个 JAR**：灾变、机械动力、Simply Swords、Iron's Spells 'n Spellbooks，以及罪冕、FTB 三件套和暮色森林。启动器无需再单独下载这四个大模组。若不识别 `.mrpack`，手动新建 1.21.1 / NeoForge 21.1.268 隔离实例，退出后将本工程**已拉取完成**的 `overrides/` 内全部目录和 `options.txt`直接复制到游戏目录，不要多套一层 `overrides`。
+1. 在 Prism Launcher 创建实例 → 导入；Modrinth App 创建实例 → 从文件导入；PCL2 / HMCL 使用支持 Modrinth 格式的版本，将 `dist/SinCrown-Eclipse-Pack-0.4.3.mrpack` 拖入或选择导入整合包。选择 Java 21。**当前脚本默认导出 47 个 CDN 下载项，内嵌 9 个 JAR**：灾变、机械动力、Simply Swords、Iron's Spells 'n Spellbooks，以及罪冕、FTB 三件套和暮色森林。启动器无需再单独下载这四个大模组。若不识别 `.mrpack`，手动新建 1.21.1 / NeoForge 21.1.268 隔离实例，退出后将本工程**已拉取完成**的 `overrides/` 内全部目录和 `options.txt`直接复制到游戏目录，不要多套一层 `overrides`。
 2. **客户端和服务端默认都包含[暮色森林 4.8.3345（CurseForge 官方文件）](https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest/files/7797302)。** HMCL 联机时房主与朋友分别导入同一份新版 `.mrpack`，无需额外放入 JAR。请新建隔离实例以免混用。世界达到位阶 II 后可进入暮色森林。
 3. 初始配置关闭可选 Sound Physics 下载，保留三域原始立体声。若要装目标版本下的测试版，见下方开关。新实例自带下表预设；旧实例请在「选项 → 控制 → 按键」逐项调整，保留自己的画面和音量设置。
 4. 进入生存世界，核对《罪冕启示录》与 FTB 任务书各一本、四份鸡蛋三明治。启示录由主模组发放，其他物资按世界和 UUID 记一次。FTB 任务书在 `config/ftbquests/quests/lang/zh_cn.snbt`，非中文客户端也回退到中文。手动勾选是实践清单；击杀、世界里程碑和三罪共鸣以实际进度判定。
@@ -47,7 +49,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · 64 位 **Java 21**。一至四�
 ## 联机与开服
 
 1. 在独立空目录，用 Java 21 执行 `java -jar neoforge-21.1.268-installer.jar --installServer`，安装器从 NeoForge 官方获取。Windows 执行 `run.bat`，Linux 用 `sh run.sh`。首次生成 EULA 后自行阅读并同意才继续。停服。
-2. 解压 `dist/SinCrown-Eclipse-Pack-0.4.1-server.zip` 到该目录，`mods/`、`config/`、`defaultconfigs/`、`kubejs/` 与启动脚本同级。ZIP 已排除客户端专用 JAR，不含 Java 或加载器。两端已内置相同版本的暮色森林。启动后使用相同版本客户端加入，FTB Teams 建队。
+2. 解压 `dist/SinCrown-Eclipse-Pack-0.4.3-server.zip` 到该目录，`mods/`、`config/`、`defaultconfigs/`、`kubejs/` 与启动脚本同级。ZIP 已排除客户端专用 JAR，不含 Java 或加载器。两端已内置相同版本的暮色森林。启动后使用相同版本客户端加入，FTB Teams 建队。
 3. 新世界使用 `defaultconfigs/sincrown-server.toml`，已有世界先备份，停服同步到 `<世界>/serverconfig/sincrown-server.toml`，按实例实际配置核对。TOML 和 startup 脚本需重启；数据包与 server 脚本可 `/reload`。不要将测试调阶命令用于正式世界。
 4. 测试档 OP（等级 2）检查 `/datapack list enabled`、`/sincrown tier get`、`/scoreboard players get #tier sc_world`、`/sincrown stats`。用 `/sincrown tier set 2`、`4`、`1` 检验门禁、公告与降阶；已三域全通时灾变仍开放。进度不可逆，标签随当前位阶变化。检查 `logs/latest.log`、KubeJS 启动及服务脚本日志。静态验收不替代实际开服测试。
 

@@ -7,7 +7,7 @@ sys.dont_write_bytecode=True
 from fetch_mods import ROOT, OVR, MODS, MAN, LOCK, digest, tomllib, client_config
 from audit_keys import audit
 
-JAR=MODS/'sincrown-0.4.0.jar'
+JAR=MODS/'sincrown-0.4.1.jar'
 SOURCE=ROOT.parent/'sincrown/build/libs'/JAR.name
 PACK=OVR/'config/paxi/datapacks/sincrown_eclipse_pack'
 Q=OVR/'config/ftbquests/quests'
@@ -250,7 +250,7 @@ def main():
     print('PASS JSON/mcmeta:',len(jsfiles),'TOML:',len(tf),tomllib.__name__)
     configs();audit();adv,items=quests()
     with zipfile.ZipFile(JAR) as z:
-        meta=tomllib.loads(z.read('META-INF/neoforge.mods.toml').decode());check(meta['mods'][0]['version']=='0.4.0','main mod version')
+        meta=tomllib.loads(z.read('META-INF/neoforge.mods.toml').decode());check(meta['mods'][0]['version']=='0.4.1','main mod version')
         scripts(z);assets(z,adv,items)
     subprocess.run(['node',str(ROOT/'scripts/check_events.js')],check=True)
     dependencies();print('ALL STATIC CHECKS PASSED')
