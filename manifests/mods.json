@@ -1,6 +1,6 @@
 {
   "name": "SinCrown: Eclipse Pack",
-  "version": "v2",
+  "version": "v3",
   "minecraft": "1.21.1",
   "neoforge": "21.1.268",
   "java": 21,
@@ -13,8 +13,8 @@
         "required": true,
         "source": "local",
         "purpose": "世界堕落位阶、四罪与跨系技能",
-        "filename": "sincrown-0.5.0.jar",
-        "sha256": "1586b5fdeb13c3d124970a7cef6170c2efd071955fbbb96a12cd59801c313939"
+        "filename": "sincrown-0.5.1.jar",
+        "sha256": "16102146b0a94c9c3d2c26906f82b3fd7cdb7e929584b6d8d8b9d944a9c0466a"
       },
       {
         "slug": "curios",

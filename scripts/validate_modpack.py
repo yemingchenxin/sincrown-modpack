@@ -37,7 +37,7 @@ def configs():
         side,key,args,method,signature=m.groups()
         if method=='defineInRange':
             kind={'DDD':float,'III':int}[signature]
-            vs=re.findall(r'(?:[di]const_|sipush\s+|bipush\s+|// double )([0-9.]+)',args)
+            vs=re.findall(r'(?:[di]const_|sipush\s+|bipush\s+|// (?:double|int) )([0-9.]+)',args)
             check(len(vs)==3,(key,vs));default,lo,hi=map(kind,vs)
             rule=(kind,lo,hi)
         elif method=='defineEnum':rule=(str,None,None)
@@ -59,7 +59,8 @@ def configs():
             check(p.read_bytes()==(OVR/'defaultconfigs'/p.name).read_bytes(),'server config drift')
             target=dict(bossHealthMultiplier=1.6,bossDamageMultiplier=1.25,bossHealthCap=8192,
                         envyEssenceScale=1.0,greedWealthScale=1.0,wrathPowerScale=1.0,
-                        karmaPassiveScale=1.0,gluttonyPowerScale=1.0,gluttonyMaxScale=3.2)
+                        karmaPassiveScale=1.0,gluttonyPowerScale=1.0,gluttonyMaxScale=3.2,
+                        sinSeedEnabled=True,sinSeedChance=.8,sinSeedRadius=16,sinSeedPrimeRadius=20,sinSeedCooldownTicks=80)
             check(target.items()<=vals.items(),'pack balance drift')
         else:check(vals.get('procFeedEnabled') is True,'proc feed disabled')
     print(f"PASS config: {len(limits['server'])} server + {len(limits['client'])} client keys, bytecode types/ranges/enum, defaultconfigs identical")

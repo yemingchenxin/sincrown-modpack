@@ -2,7 +2,7 @@
 __pycache__/
 *.part
 overrides/mods/*.jar
-!overrides/mods/sincrown-0.5.0.jar
+!overrides/mods/sincrown-0.5.1.jar
 !overrides/mods/twilightforest-1.21.1-4.8.3345-universal.jar
 dist/
 modrinth.index.json

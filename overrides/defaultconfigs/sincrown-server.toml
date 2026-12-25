@@ -13,7 +13,15 @@ gluttonyPowerScale = 1.0
 gluttonyMaxScale = 3.2
 resonanceDamageScale = 1.35
 allowCrossModElites = true
+# 技能默认不直接伤害村民或商人；此项独立于罪种判定。
+allowSkillsHitVillagers = false
 # 满序后每 180 无序之业换一点。
 chaoticKarmaPerPoint = 180
 crossPathPassiveScale = 0.45
 crossPathActiveScale = 0.75
+# 跨维度罪种；村民、商人、宠物与命名生物都参与。
+sinSeedEnabled = true
+sinSeedChance = 0.8
+sinSeedRadius = 16
+sinSeedPrimeRadius = 20
+sinSeedCooldownTicks = 80
