@@ -45,7 +45,7 @@ function scenario(installed) {
   if (!installed) {assert.equal(callbacks.item,undefined);callbacks.recipes({});return}
   assert(locked(callbacks.block));change(2);assert(!locked(callbacks.EntityTravelToDimensionEvent));assert(locked(callbacks.item))
   change(4);assert(!locked(callbacks.item));change(1);assert(locked(callbacks.item));assert(locked(callbacks.EntityTravelToDimensionEvent))
-  for (wins of [['envy','gluttony'], ['envy','wrath','gluttony'], ['envy','greed','wrath']]) {
+  for (wins of [['envy','gluttony'], ['sloth','envy'], ['sloth','envy','greed'], ['envy','wrath','gluttony'], ['envy','greed','wrath']]) {
     callbacks.SinDimensionClearEvent({getServer:()=>server,getOldTier:()=>tier})
     assert.equal(locked(callbacks.block),wins.length===2)
   }

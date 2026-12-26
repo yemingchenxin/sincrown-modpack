@@ -296,6 +296,73 @@
       shape: "diamond"
     },
     {
+      id: "5C040000000000DC",
+      x: 2.0,
+      y: 6.0,
+      dependencies: [
+        "5C040000000000C9"
+      ],
+      tasks: [
+        {
+          id: "5C040000000004C4",
+          type: "advancement",
+          advancement: "sincrown:enter_slumber"
+        }
+      ],
+      rewards: [
+        {
+          id: "5C040000000008AC",
+          type: "xp",
+          xp: 15
+        }
+      ]
+    },
+    {
+      id: "5C040000000000DD",
+      x: 4.0,
+      y: 6.0,
+      dependencies: [
+        "5C040000000000DC"
+      ],
+      tasks: [
+        {
+          id: "5C040000000004C5",
+          type: "advancement",
+          advancement: "sincrown:three_clockwork_seals"
+        }
+      ],
+      rewards: [
+        {
+          id: "5C040000000008AD",
+          type: "xp",
+          xp: 30
+        }
+      ]
+    },
+    {
+      id: "5C040000000000DE",
+      x: 6.0,
+      y: 6.0,
+      dependencies: [
+        "5C040000000000DD"
+      ],
+      tasks: [
+        {
+          id: "5C040000000004C6",
+          type: "advancement",
+          advancement: "sincrown:defeat_belphegor"
+        }
+      ],
+      rewards: [
+        {
+          id: "5C040000000008AE",
+          type: "xp",
+          xp: 90
+        }
+      ],
+      shape: "diamond"
+    },
+    {
       id: "5C040000000000D3",
       x: 8.0,
       y: 0.0,

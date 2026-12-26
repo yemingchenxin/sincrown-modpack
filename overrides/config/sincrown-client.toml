@@ -3,6 +3,7 @@ statPanelMode = "ALWAYS"
 guidanceTrackerEnabled = true
 vignetteIntensity = 0.65
 floatingFeedbackEnabled = true
+slumberStarsEnabled = true
 procFeedEnabled = true
 # HUD：缩放 0.5–1.5，透明度 0.2–1。世界飘字和暗角独立控制。
 hudScale = 1.0
