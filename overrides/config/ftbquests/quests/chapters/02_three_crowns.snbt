@@ -363,6 +363,73 @@
       shape: "diamond"
     },
     {
+      id: "5C040000000000DF",
+      x: 2.0,
+      y: 8.0,
+      dependencies: [
+        "5C040000000000C9"
+      ],
+      tasks: [
+        {
+          id: "5C040000000004C7",
+          type: "advancement",
+          advancement: "sincrown:enter_garden"
+        }
+      ],
+      rewards: [
+        {
+          id: "5C040000000008AF",
+          type: "xp",
+          xp: 15
+        }
+      ]
+    },
+    {
+      id: "5C040000000000E0",
+      x: 4.0,
+      y: 8.0,
+      dependencies: [
+        "5C040000000000DF"
+      ],
+      tasks: [
+        {
+          id: "5C040000000004C8",
+          type: "advancement",
+          advancement: "sincrown:three_vow_seals"
+        }
+      ],
+      rewards: [
+        {
+          id: "5C040000000008B0",
+          type: "xp",
+          xp: 30
+        }
+      ]
+    },
+    {
+      id: "5C040000000000E1",
+      x: 6.0,
+      y: 8.0,
+      dependencies: [
+        "5C040000000000E0"
+      ],
+      tasks: [
+        {
+          id: "5C040000000004C9",
+          type: "advancement",
+          advancement: "sincrown:defeat_asmodeus"
+        }
+      ],
+      rewards: [
+        {
+          id: "5C040000000008B1",
+          type: "xp",
+          xp: 90
+        }
+      ],
+      shape: "diamond"
+    },
+    {
       id: "5C040000000000D3",
       x: 8.0,
       y: 0.0,
@@ -411,7 +478,7 @@
     {
       id: "5C040000000000D5",
       x: 2.0,
-      y: 6.0,
+      y: 10.0,
       dependencies: [
         "5C040000000000C9"
       ],
@@ -432,7 +499,7 @@
     {
       id: "5C040000000000D6",
       x: 4.0,
-      y: 6.0,
+      y: 10.0,
       dependencies: [
         "5C040000000000D5"
       ],
@@ -453,7 +520,7 @@
     {
       id: "5C040000000000D7",
       x: 6.0,
-      y: 6.0,
+      y: 10.0,
       dependencies: [
         "5C040000000000D6"
       ],

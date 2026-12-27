@@ -1,0 +1,8 @@
+{
+  pinned: {
+    auto_pin_follows: "chapter"
+    pinned_quests_pos: "left"
+    pinned_quests_scale: 0.6d
+    pinned_quests_inset_y: 46
+  }
+}

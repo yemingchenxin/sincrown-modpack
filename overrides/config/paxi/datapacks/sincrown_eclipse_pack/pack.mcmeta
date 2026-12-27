@@ -2,5 +2,13 @@
   "pack": {
     "pack_format": 48,
     "description": "罪冕 · 四幕蚀变 | 私库、魔君、词缀与位阶同步"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "^simplyswords$",
+        "path": "^recipe/(eldritch_end/dreadtide|mythicmetals_compat/adamantite/adamantite_twinblade)\\.json$"
+      }
+    ]
   }
 }

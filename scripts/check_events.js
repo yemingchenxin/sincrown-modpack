@@ -11,7 +11,7 @@ function scenario(installed) {
   let tier = 1, wins = []
   class Player {
     constructor(id) { this.id = id; this.inventory = { contains: () => false } }
-    getUUID() { return this.id }
+    get uuid() { return this.id }
     getServer() { return server }
     displayClientMessage(msg) { this.msg = msg }
     give(item) { gifts.push(item) }
@@ -45,7 +45,7 @@ function scenario(installed) {
   if (!installed) {assert.equal(callbacks.item,undefined);callbacks.recipes({});return}
   assert(locked(callbacks.block));change(2);assert(!locked(callbacks.EntityTravelToDimensionEvent));assert(locked(callbacks.item))
   change(4);assert(!locked(callbacks.item));change(1);assert(locked(callbacks.item));assert(locked(callbacks.EntityTravelToDimensionEvent))
-  for (wins of [['envy','gluttony'], ['sloth','envy'], ['sloth','envy','greed'], ['envy','wrath','gluttony'], ['envy','greed','wrath']]) {
+  for (wins of [['envy','gluttony'], ['sloth','envy'], ['sloth','envy','greed'], ['envy','wrath','gluttony'], ['envy','greed','wrath'], ['lust','envy','sloth']]) {
     callbacks.SinDimensionClearEvent({getServer:()=>server,getOldTier:()=>tier})
     assert.equal(locked(callbacks.block),wins.length===2)
   }
@@ -64,14 +64,14 @@ function clientScenario(custom, initialized) {
   const mc = {player:{}, screen:null, getOverlay:()=>null, options:{
     keyMappings:Object.keys(preset).map(name=>({
       getName:()=>name, isDefault:()=>!(custom && name==='key.command'),
-      setKeyModifierAndCode:(mod, key)=>{assert.equal(mod,'NONE');applied[name]=key},
+      setKeyModifierAndCode:(mod, key)=>{applied[name]=key+(mod==='NONE'?'':':'+mod)},
       consumeClick:()=>clicks>0 && !!clicks--
     })), save:()=>saved++
   }}
   const env = {
     Java:{loadClass:name=>({
       Minecraft:{getInstance:()=>mc}, Screen:{hasShiftDown:()=>shift},
-      KeyMapping:{resetMapping:()=>reset++}, InputConstants:{getKey:k=>k}, KeyModifier:{NONE:'NONE'},
+      KeyMapping:{resetMapping:()=>reset++}, InputConstants:{getKey:k=>k}, KeyModifier:{NONE:'NONE',valueFromString:k=>k},
       PatchouliAPI:{get:()=>({openBookEntry:(...args)=>books.push(args)})}, ResourceLocation:{parse:id=>id}
     }[name.split('.').pop()] || name)},
     JsonIO:{read:p=>p.includes('/local/')?{initialized}:preset, write:(_,v)=>{initialized=v.initialized}},

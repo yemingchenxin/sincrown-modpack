@@ -17,7 +17,7 @@ ServerEvents.recipes(e => {
     }).id('sincrown_pack:sealed_governor')
     // Create 6.0.10: stop renewable nuggets being repacked into valuable ingots.
     // No blanket ban on ore processing. Review any add-on diamond conversions separately.
-    const wash = (input, output, count, chance) => {
+    var wash = (input, output, count, chance) => {
       const id = 'create:splashing/' + input
       e.remove({ id: id })
       e.custom({ type: 'create:splashing', ingredients: [{ item: 'minecraft:' + input }],

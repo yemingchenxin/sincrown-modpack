@@ -1,25 +1,25 @@
-# 整合包 v4 逐文件清单 · 罪冕 v0.6.0
+# 整合包 v5 逐文件清单 · 罪冕 v0.7.0
 
 导出时：56 个 JAR；37 个 Modrinth 主项 + 14 个依赖，FTB 官方 Maven 3 个，主模组本地 1 个。暮色森林 4.8.3345 本地 1 个，已内置两端，Sound Physics 为预发布选装。
-本清单对应组装后的本地工程。`dist/` 中的两个包附在 GitHub v4 发布页；`modrinth.index.json` 和其余外部依赖由脚本生成、下载。`.work/` 为本机临时目录，不参与交付。
+本清单对应组装后的本地工程。`dist/` 中的两个包附在 GitHub v5 发布页；`modrinth.index.json` 和其余外部依赖由脚本生成、下载。`.work/` 为本机临时目录，不参与交付。
 
-实测：指定虚拟环境导出、静态校验和 Node 事件模拟均退出 0，19 份工程 JSON/MCMeta、3 TOML、8 SNBT、5 KubeJS。5 章 59 任务、182 个唯一 ID、67 条有效依赖无环；25 个主模组引用（18 进度、5 物品、2 书籍标识），8 个标签路径及 82 项可选第三方引用。Node 事件模拟通过；客户端 56 个 JAR、服务端 48 个 JAR；两包各含一份暮色森林，SHA-256 相同，客户端 47 CDN + 9 直嵌；197 个模组键位、34 个原版键位，74 个世界操作键零冲突。未在实际游戏实例运行。
+验收：56 个客户端模组、48 个服务端模组，47 CDN + 9 内嵌。5 章 62 任务、191 个唯一 ID、70 条无环依赖。197 个模组和 34 个原版键位；使用隔离的 1.21.1 客户端核对按键和 HUD，未做真实多人联机。
 
 ## SHA-256
 
 - `twilightforest-1.21.1-4.8.3345-universal.jar`：`493da16d10210f9f53a3c33b3d8fcb4ae9b14016ee420d753c894562bd9aba35`
-- `sincrown-0.6.0.jar`：`da828fef17635d66c1a2ded3b456b4a4af1aaf8cb30214293e95eebfa39c3b5a`
-- `SinCrown-Eclipse-Pack-v4-server.zip`：`7bb5338d89ffc34a638eff70de60820f5ee1433acbc22cbb2e5521f23f9a97e4`
-- `SinCrown-Eclipse-Pack-v4.mrpack`：`009698bdb4a46bd026b3e31cf565c64122f8d18be4ab34fd0c89682fbc7ce4ec`
+- `sincrown-0.7.0.jar`：`b844186d37bfb50c74d192ca0952974a9ff4213964a5c53a7817b222f7b6588f`
+- `SinCrown-Eclipse-Pack-v5-server.zip`：`5b4d30e5621f05fe8c29970aae25973211c064a070e8504dc13db9384a153309`
+- `SinCrown-Eclipse-Pack-v5.mrpack`：`7d62fe8502255229f4dec3699ac9edfab4144a38c508fcc896fb3cb9df62c7ff`
 
-## 工程与产物（107）
+## 工程与产物（111）
 
 |相对路径|用途|
 |---|---|
 |`.gitignore`|排除外部模组、缓存和导出物|
 |`BALANCING.md`|目标区间、经济与词缀调优|
-|`dist/SinCrown-Eclipse-Pack-v4-server.zip`|服务端部署包|
-|`dist/SinCrown-Eclipse-Pack-v4.mrpack`|客户端导入包|
+|`dist/SinCrown-Eclipse-Pack-v5-server.zip`|服务端部署包|
+|`dist/SinCrown-Eclipse-Pack-v5.mrpack`|客户端导入包|
 |`FILES.md`|逐文件清单及静态验收记录|
 |`manifests/keybindings.tsv`|全量字节码按键审计、上下文和预设对照|
 |`manifests/mods.json`|六组模组、来源、两端、用途和手动放置指引|
@@ -27,7 +27,7 @@
 |`modrinth.index.json`|启动器下载与端别索引|
 |`overrides/config/ftbquests/quests/chapter_groups.snbt`|默认章节组|
 |`overrides/config/ftbquests/quests/chapters/01_prologue_eclipse.snbt`|序章·蚀天启示|
-|`overrides/config/ftbquests/quests/chapters/02_three_crowns.snbt`|主线·五域远征|
+|`overrides/config/ftbquests/quests/chapters/02_three_crowns.snbt`|主线·六域远征|
 |`overrides/config/ftbquests/quests/chapters/03_arcana_and_arms.snbt`|支线·秘法与神兵|
 |`overrides/config/ftbquests/quests/chapters/04_workshop_and_hearth.snbt`|支线·工坊与烟火|
 |`overrides/config/ftbquests/quests/chapters/05_twilight_and_cataclysm.snbt`|终章·异界与灾厄|
@@ -50,6 +50,10 @@
 |`overrides/config/paxi/datapacks/sincrown_eclipse_pack/data/sincrown_pack/function/load.mcfunction`|初始化世界记分板|
 |`overrides/config/paxi/datapacks/sincrown_eclipse_pack/data/sincrown_pack/function/sync_tier.mcfunction`|同步位阶、回收标签、授予锚点|
 |`overrides/config/paxi/datapacks/sincrown_eclipse_pack/pack.mcmeta`|数据包 48|
+|`overrides/config/ftbquests-client.snbt`|固定任务布局|
+|`overrides/config/irons_spellbooks-client.toml`|魔力、法术和重施栏位置|
+|`overrides/config/jade/jade.json`|方块提示及 Boss 避让|
+|`overrides/config/xaerohud.txt`|右侧小地图和顶部留白|
 |`overrides/config/sincrown-client.toml`|实时栏、引导和反馈|
 |`overrides/config/sincrown-server.toml`|同步的服务器参数与新世界默认值|
 |`overrides/config/sincrown_tuning/apotheosis.md`|词缀调优模板|
@@ -104,7 +108,7 @@
 |`overrides/mods/rhino-2101.2.7-build.85.jar`|KubeJS 脚本引擎 Rhino · both|
 |`overrides/mods/simplyswords-neoforge-1.70.2-1.21.1.jar`|异型武器与流派 · both|
 |`overrides/mods/SimplyTooltips-neoforge-0.1.5.jar`|神兵提示库 · both|
-|`overrides/mods/sincrown-0.6.0.jar`|世界堕落位阶、五罪与跨系技能 · both|
+|`overrides/mods/sincrown-0.7.0.jar`|世界堕落位阶、六罪与跨系技能 · both|
 |`overrides/mods/sodium-neoforge-0.8.15+mc1.21.1.jar`|区块渲染 · client|
 |`overrides/mods/sophisticatedbackpacks-1.21.1-3.26.27.2292.jar`|远征背包 · both|
 |`overrides/mods/sophisticatedcore-1.21.1-1.5.52.2544.jar`|精妙系列共享库 · both|
@@ -117,7 +121,7 @@
 |`overrides/mods/YungsBetterMineshafts-1.21.1-NeoForge-5.1.1.jar`|矿井探索 · both|
 |`overrides/mods/YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar`|下界要塞 · both|
 |`overrides/mods/YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar`|要塞重制 · both|
-|`overrides/options.txt`|仅按键的客户端预设|
+|`overrides/options.txt`|客户端键位、GUI、聊天与数据版本|
 |`README.md`|安装、按键、联机、四幕与复现命令|
 |`scripts/audit_keys.py`|递归扫描 JAR、生成审计表和客户端按键预设|
 |`scripts/check_events.js`|Node 模拟事件回归|

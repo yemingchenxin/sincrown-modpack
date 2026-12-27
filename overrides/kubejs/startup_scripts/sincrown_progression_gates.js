@@ -50,8 +50,8 @@
     if (!e.isTrinity() || String(e.getPhase()) !== 'POST') return
     e.getPlayers().forEach(player => {
       const server = player.getServer()
-      if (!server || !server.getPlayerList().getPlayer(player.getUUID())) return
-      const id = String(player.getUUID())
+      if (!server || !server.getPlayerList().getPlayer(player.uuid)) return
+      const id = String(player.uuid)
       server.runCommandSilent('effect give ' + id + ' minecraft:speed 8 1 true')
       server.runCommandSilent('effect give ' + id + ' minecraft:resistance 8 0 true')
       server.runCommandSilent('execute as ' + id + ' at @s run playsound minecraft:block.beacon.activate master @s ~ ~ ~ 0.65 0.55')

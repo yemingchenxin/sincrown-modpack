@@ -1,18 +1,18 @@
-# 罪冕：蚀天 · SinCrown: Eclipse Pack v4
+# 罪冕：蚀天 · SinCrown: Eclipse Pack v5
 
-[下载整合包 v4](https://github.com/yemingchenxin/sincrown-modpack/releases/tag/v4) · 整合包版本 `v4`，内置罪冕 `0.6.0`（协议 11）。整合包独立按 v1、v2、v3、v4 递增，联机双方须同步升级。HMCL 联机双方都导入 `.mrpack`，只有独立开服才用 `-server.zip`。GitHub 自动生成的 Source code 不是启动器安装包。
+[下载整合包 v5](https://github.com/yemingchenxin/sincrown-modpack/releases/tag/v5) · 整合包版本 `v5`，内置罪冕 `0.7.0`（协议 13）。整合包独立按 v1、v2、v3、v4、v5 递增，联机双方须同步升级。HMCL 联机双方都导入 `.mrpack`，只有独立开服才用 `-server.zip`。GitHub 自动生成的 Source code 不是启动器安装包。
 
-本版新增懒惰途径、沉眠钟域与贝尔芬格，任务书新增三项钟域任务。跨维度罪种默认开启。**升级前请备份世界，联机双方同时升级。** 罪域外的生物首次加载时有 80% 概率携带罪种，村民、商人、驯服宠物和命名生物也可能被替换。施法成功或业力增长会唤醒附近罪种，原罪者可引发范围连锁。服主可设置 `sinSeedEnabled = false` 关闭。详见 [平衡表](BALANCING.md)。
+本版新增色欲途径、残香花苑与阿斯蒙蒂斯，保留暴怒燃血与续航调整。任务书新增三项花苑任务，分开钟域和满序路线。默认禁用友方代伤。跨维度罪种默认开启。**升级前请备份世界，联机双方同时升级。** 罪域外的生物首次加载时有 80% 概率携带罪种，村民、商人、驯服宠物和命名生物也可能被替换。施法成功或业力增长会唤醒附近罪种，原罪者可引发范围连锁。服主可设置 `sinSeedEnabled = false` 关闭。详见 [平衡表](BALANCING.md)。
 
 业力会增强主途径被动，暴食可参与共鸣。仓储仍使用 Refined Storage 2.0.10。客户端可在 `config/sincrown-client.toml` 调整 `hudScale`（0.5–1.5）和 `hudOpacity`（0.2–1），独立切换技能栏、目标面板、横幅、脉冲与被动快报。小屏幕会自动限制放大比例。联机双方请同步更新。
 
-Minecraft **1.21.1** · NeoForge **21.1.268** · 64 位 **Java 21**。一至四人，五域任选顺序。世界堕落位阶决定主线；任务书记录经历，不要求先做支线。建议先用新世界，客户端起步分配 6–8 GiB 堆内存。
+Minecraft **1.21.1** · NeoForge **21.1.268** · 64 位 **Java 21**。一至四人，六域任选顺序。世界堕落位阶决定主线；任务书记录经历，不要求先做支线。建议先用新世界，客户端起步分配 6–8 GiB 堆内存。
 
 ## 直接开始
 
-1. 在 Prism Launcher 创建实例 → 导入；Modrinth App 创建实例 → 从文件导入；PCL2 / HMCL 使用支持 Modrinth 格式的版本，将 `dist/SinCrown-Eclipse-Pack-v4.mrpack` 拖入或选择导入整合包。选择 Java 21。**当前脚本默认导出 47 个 CDN 下载项，内嵌 9 个 JAR**：灾变、机械动力、Simply Swords、Iron's Spells 'n Spellbooks，以及罪冕、FTB 三件套和暮色森林。启动器无需再单独下载这四个大模组。若不识别 `.mrpack`，手动新建 1.21.1 / NeoForge 21.1.268 隔离实例，退出后将本工程**已拉取完成**的 `overrides/` 内全部目录和 `options.txt`直接复制到游戏目录，不要多套一层 `overrides`。
+1. 在 Prism Launcher 创建实例 → 导入；Modrinth App 创建实例 → 从文件导入；PCL2 / HMCL 使用支持 Modrinth 格式的版本，将 `dist/SinCrown-Eclipse-Pack-v5.mrpack` 拖入或选择导入整合包。选择 Java 21。**当前脚本默认导出 47 个 CDN 下载项，内嵌 9 个 JAR**：灾变、机械动力、Simply Swords、Iron's Spells 'n Spellbooks，以及罪冕、FTB 三件套和暮色森林。启动器无需再单独下载这四个大模组。若不识别 `.mrpack`，手动新建 1.21.1 / NeoForge 21.1.268 隔离实例，退出后将本工程**已拉取完成**的 `overrides/` 内全部目录和 `options.txt`直接复制到游戏目录，不要多套一层 `overrides`。
 2. **客户端和服务端默认都包含[暮色森林 4.8.3345（CurseForge 官方文件）](https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest/files/7797302)。** HMCL 联机时房主与朋友分别导入同一份新版 `.mrpack`，无需额外放入 JAR。请新建隔离实例以免混用。世界达到位阶 II 后可进入暮色森林。
-3. 初始配置关闭可选 Sound Physics 下载，保留五域原始立体声。若要装目标版本下的测试版，见下方开关。新实例自带下表预设；旧实例请在「选项 → 控制 → 按键」逐项调整，保留自己的画面和音量设置。
+3. 初始配置关闭可选 Sound Physics 下载，保留六域原始立体声。若要装目标版本下的测试版，见下方开关。新实例自带下表预设；旧实例请在「选项 → 控制 → 按键」逐项调整，保留自己的画面和音量设置。
 4. 进入生存世界，核对《罪冕启示录》与 FTB 任务书各一本、四份鸡蛋三明治。启示录由主模组发放，其他物资按世界和 UUID 记一次。FTB 任务书在 `config/ftbquests/quests/lang/zh_cn.snbt`，非中文客户端也回退到中文。手动勾选是实践清单；击杀、世界里程碑和三罪共鸣以实际进度判定。
 
 ## 整合包预设快捷键速查表
@@ -27,15 +27,20 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · 64 位 **Java 21**。一至四�
 |Curios 饰品、精妙背包|G / N|
 |Simply Swords 主手、副手能力|Y / U|
 |灾变武器、头盔、胸甲、靴子|`\` / `[` / `]` / `'`|
-|Xaero 大地图、新建路标、路标列表、放大小地图|M / `,` / `.` / `/`|
+|Xaero 大地图、新建路标、路标列表、放大小地图|M / Insert / End / `;`|
 |任务、队伍、死亡历史、神化世界等级|F6 / F7 / F8 / F9|
-|原版命令、聊天|`;` / T（也可在聊天框中输入 `/`）|
-|机械动力思索、蓝图菜单、工具箱|I / `-` / `=`；机械动力专用修饰键依次为 Home、右 Ctrl、右 Alt|
-|Jade 详情、JEI 容器内查配方和用途|反引号、R / U|
+|原版命令、聊天|`/` / T；创造栏保存、加载改为小键盘 8、9|
+|机械动力思索、蓝图菜单、工具箱|I / `-` / `=`；机械动力专用修饰键依次为 Home、小键盘 6、小键盘 7|
+|Jade 详情、JEI 容器内查配方和用途|反引号、`,` / `.`（或鼠标侧键 4 / 5）|
+|JEI 收藏、聚焦搜索、显示/隐藏|0、Ctrl + PageUp、Ctrl + PageDown|
+|任务书切章、缩放、搜索|Ctrl + 左右、Ctrl + 上下、Ctrl + 小键盘除号|
+|精妙背包排序、神化比较装备|F10、右 Shift|
 
-`options.txt` 仅含 58 行按键。客户端脚本用罪冕原本的数值栏键打开术语页，按住 Shift 时交给原模组处理。无版本行的预设若被游戏按旧格式忽略，首启脚本仅在相关键位全部为默认值时补载一次，标记保存在 `kubejs/local/sincrown_keys.json`。服务端包排除预设、补载数据与客户端脚本。
+**推荐新建 v5 实例再迁移世界。** 旧版 `options.txt` 和配置会覆盖新版布局。需要保留个人设置时，先备份，在关游戏后只合并新版的 `key_` 行和 GUI、聊天参数，原文件保留唯一 `version:3955` 行。同步 `config/` 中的 `sincrown-client.toml`、`xaerohud.txt`、`jade/jade.json`、`irons_spellbooks-client.toml` 和 `ftbquests-client.snbt`。不要直接复制旧 `config/`。服务端不含上述客户端预设。
 
-完整[按键审计表](manifests/keybindings.tsv)列出 56 个 JAR（含嵌套类扫描）、原版键位、注册类、上下文和前后绑定。`-` 表示无注册项。世界操作检查包含 `IN_GAME`、`UNIVERSAL` 和背包自定义上下文；容器、任务编辑和 JEI 悬停键按界面生效。冲突的冗余键已解绑，可按需自行设置。
+GUI 默认缩放 2，指引和技能靠左，Jade 避开 Boss 条，右上角保留药水、地图和坐标；战力面板默认战斗时显示，空间不足时轮显或让位给战斗快报。`Shift+O` 切换战力显示，单按 `O` 查术语。关闭原版移动教学弹窗，进入世界后按 F6 查看任务。为避免一次按键触发多个操作，任务编辑、JEI 作弊及部分重复鼠标快捷键不预绑；**JEI 查配方和用途请用逗号、句号或鼠标侧键**。
+
+[完整按键表](manifests/keybindings.tsv)列出 56 个 JAR、原版和模组的 231 个注册项、上下文与预设。预设只在新实例初始化，玩家改键后不会在重启时重置。游戏内“重置全部”会恢复各模组原始键位，不会恢复整合包预设。
 
 ## 四幕路标
 
@@ -46,6 +51,8 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · 64 位 **Java 21**。一至四�
 |III · 双冕|两域通关。尝试六秒三罪接力；单人装备另两途印记再以技能凑齐。满 1100 且已通对应域、学终极技后尝试跨系。祭坛四台各一紫水晶碎片可变轨，K 切页悬停按键绑定。|
 |IV · 蚀天|通关任意三域或当前位阶达到 IV，即可使用召唤物、祭坛和灾厄之眼，按讨伐录挑战灾变八王；不会清除地图中自然生成的敌人。|
 
+色欲路线：用花苑钥点亮绯棘门框，进残香花苑后潜行用钥寻路。从三座悬丝花亭各取一枚誓约花印，在猩红剧场献印挑战阿斯蒙蒂斯。
+
 懒惰路线：点按技能立即施放，按住 5 刻进入架势，40 刻自动释放。进入沉眠钟域后，潜行右键钟钥寻找停摆钟塔。集齐三枚停摆发条印，在永眠钟殿献印挑战贝尔芬格。首次个人通关解锁永眠终章。
 
 暴食路线：用饕渊骨钥进入腐蜜饕渊，在三座残宴储窖取齐饕餮齿印，叠为一组后去星宴巨皿召唤别西卜。个人奖励由主模组发放。
@@ -55,7 +62,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · 64 位 **Java 21**。一至四�
 ## 联机与开服
 
 1. 在独立空目录，用 Java 21 执行 `java -jar neoforge-21.1.268-installer.jar --installServer`，安装器从 NeoForge 官方获取。Windows 执行 `run.bat`，Linux 用 `sh run.sh`。首次生成 EULA 后自行阅读并同意才继续。停服。
-2. 解压 `dist/SinCrown-Eclipse-Pack-v4-server.zip` 到该目录，`mods/`、`config/`、`defaultconfigs/`、`kubejs/` 与启动脚本同级。ZIP 已排除客户端专用 JAR，不含 Java 或加载器。两端已内置相同版本的暮色森林。启动后使用相同版本客户端加入，FTB Teams 建队。
+2. 解压 `dist/SinCrown-Eclipse-Pack-v5-server.zip` 到该目录，`mods/`、`config/`、`defaultconfigs/`、`kubejs/` 与启动脚本同级。ZIP 已排除客户端专用 JAR，不含 Java 或加载器。两端已内置相同版本的暮色森林。启动后使用相同版本客户端加入，FTB Teams 建队。
 3. 新世界使用 `defaultconfigs/sincrown-server.toml`，已有世界先备份，停服同步到 `<世界>/serverconfig/sincrown-server.toml`，按实例实际配置核对。TOML 和 startup 脚本需重启；数据包与 server 脚本可 `/reload`。不要将测试调阶命令用于正式世界。
 4. 测试档 OP（等级 2）检查 `/datapack list enabled`、`/sincrown tier get`、`/scoreboard players get #tier sc_world`、`/sincrown stats`。用 `/sincrown tier set 2`、`4`、`1` 检验门禁、公告与降阶；已通关任意三域时灾变仍开放。进度不可逆，标签随当前位阶变化。检查 `logs/latest.log`、KubeJS 启动及服务脚本日志。静态验收不替代实际开服测试。
 

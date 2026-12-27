@@ -1,0 +1,10 @@
+[UI.ManaBar]
+manaBarAnchor = "Hunger"
+manaBarYOffset = 4
+manaTextYOffset = -1
+[UI.SpellBar]
+spellBarDisplay = "Contextual"
+spellBarAnchor = "Hotbar"
+[UI.RecastOverlay]
+recastAnchor = "BottomLeft"
+recastYOffset = 56

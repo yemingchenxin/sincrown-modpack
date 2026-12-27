@@ -40,7 +40,7 @@ VANILLA = {
 }
 
 PRESET = {
-    'key.command': 'semicolon', 'key.saveToolbarActivator': 'unknown', 'key.loadToolbarActivator': 'unknown',
+    'key.command': 'slash', 'key.saveToolbarActivator': 'keypad.8', 'key.loadToolbarActivator': 'keypad.9',
     'key.sincrown.slot_1': 'r', 'key.sincrown.slot_2': 'v', 'key.sincrown.slot_3': 'z',
     'key.sincrown.slot_4': 'b', 'key.sincrown.tree': 'k', 'key.sincrown.greed_vault': 'h',
     'key.sincrown.guidance': 'j', 'key.sincrown.live_stats': 'o',
@@ -54,8 +54,7 @@ PRESET = {
     'key.simplyswords.mainhand_ability': 'y', 'key.simplyswords.offhand_ability': 'u',
     'key.cataclysm.ability': 'backslash', 'key.cataclysm.helmet_ability': 'left.bracket',
     'key.cataclysm.chestplate_ability': 'right.bracket', 'key.cataclysm.boots_ability': 'apostrophe',
-    'gui.xaero_open_map': 'm', 'gui.xaero_new_waypoint': 'comma',
-    'gui.xaero_waypoints_key': 'period', 'gui.xaero_enlarge_map': 'slash',
+    'gui.xaero_open_map': 'm',
     'gui.xaero_open_settings': 'unknown', 'gui.xaero_minimap_settings': 'unknown',
     'key.ftbquests.quests': 'f6', 'key.ftbteams.open_gui': 'f7', 'key.corpse.death_history': 'f8',
     'key.apotheosis.open_world_tier_select': 'f9', 'key.apotheosis.toggle_radial_mining': 'unknown',
@@ -71,9 +70,43 @@ PRESET = {
     'key.refinedstorage.open_portable_grid': 'unknown',
     'key.refinedstorage.open_wireless_autocrafting_monitor': 'unknown',
     'key.ponder.ponder': 'i', 'create.keyinfo.toolmenu': 'minus', 'create.keyinfo.toolbelt': 'equal',
-    'create.keyinfo.shift_modifier': 'home', 'create.keyinfo.ctrl_modifier': 'right.control',
-    'create.keyinfo.alt_modifier': 'right.alt', 'key.jade.show_details': 'grave.accent',
+    'create.keyinfo.shift_modifier': 'home', 'key.jade.show_details': 'grave.accent',
 }
+
+# Use actual Options names; NeoForge also flags identical physical keys in separate
+# screens. Keep movement, inventory, command, chat and combat on the main keyboard.
+PRESET.update({
+    'placebo.toggleTrails': 'unknown', 'placebo.toggleWings': 'unknown',
+    'gui.xaero_enlarge_map': 'semicolon', 'gui.xaero_new_waypoint': 'insert',
+    'gui.xaero_waypoints_key': 'end', 'gui.xaero_quick_confirm': 'unknown',
+    'create.keyinfo.ctrl_modifier': 'keypad.6', 'create.keyinfo.alt_modifier': 'keypad.7',
+    'key.sophisticatedcore.sort': 'f10', 'key.refinedstorage.clear_crafting_grid_matrix_to_network': 'delete:CONTROL',
+    'key.apotheosis.compare_equipment': 'right.shift', 'key.apotheosis.link_item_to_chat': 'backspace:CONTROL',
+    'key.jei.showRecipe2': 'mouse.4', 'key.jei.showUses2': 'mouse.5',
+    'key.jei.showRecipe': 'comma', 'key.jei.showUses': 'period', 'key.jei.bookmark': '0',
+    'key.jei.focusSearch': 'page.up:CONTROL', 'key.jei.toggleOverlay': 'page.down:CONTROL',
+    'key.jei.pauseRecipeCycling': 'right.alt',
+    'key.jei.previousCategory': 'keypad.subtract', 'key.jei.nextCategory': 'keypad.multiply',
+    'key.ftbquests.gui.zoom_in': 'up:CONTROL', 'key.ftbquests.gui.zoom_out': 'down:CONTROL',
+    'key.ftbquests.gui.next_chapter': 'right:CONTROL', 'key.ftbquests.gui.prev_chapter': 'left:CONTROL',
+    'key.ftbquests.gui.search': 'keypad.divide:CONTROL', 'key.ftbquests.gui.recenter': 'keypad.divide',
+    'key.ftbquests.gui.zoom_reset': 'keypad.decimal', 'key.ftbquests.gui.extended_info': 'unknown',
+    'key.ftbquests.gui.player_prefs': 'unknown', 'key.ftbquests.gui_editor.delete': 'delete',
+})
+# Editor-only commands are opt-in. The book is played, not edited, on a normal server.
+for action in 'undo redo select_all select_none force_delete toggle_crosshairs copy paste reward_tables complete_object reset_object save reload_theme'.split():
+    PRESET['key.ftbquests.gui_editor.'+action] = 'unknown'
+for action in 'edit_title edit_subtitle edit_desc add_page_break add_line add_image edit_quest_props'.split():
+    PRESET['key.ftbquests.gui_quest_panel.'+action] = 'unknown'
+# Use the side buttons as alternatives. Extra mouse bindings also match vanilla
+# attack/use/pick and JEI's optional bookmark, hide and creative cheat handlers.
+for action in ('clearSearchBar previousSearch nextSearch quickMove transferRecipeBookmark '
+               'maxTransferRecipeBookmark cheatOneItem cheatOneItem2 cheatItemStack cheatItemStack2 '
+               'cheatOneItemToInventory cheatItemStackToInventory toggleCheatModeConfigButton '
+               'toggleHideIngredientsWhenNotSearching toggleHideIngredient toggleWildcardHideIngredient').split():
+    PRESET['key.jei.'+action] = 'unknown'
+GLFW.update({330: 'keypad.decimal', 331: 'keypad.divide', 332: 'keypad.multiply', 333: 'keypad.subtract'})
+PROFILE = 'version:3955\nguiScale:2\ntutorialStep:none\nchatScale:0.85\nchatWidth:0.44\nchatHeightUnfocused:0.25\n'
 
 def code(name):
     return ('key.' if name.startswith('mouse.') else 'key.keyboard.') + name
@@ -181,7 +214,7 @@ def mappings(bodies):
                 tail = body.split('// String '+name+'\n')[-1]
                 if tail == body:
                     raise ValueError((site, name))
-                add(site, prefix+name, number(tail[:300]), 'IN_GAME' if prefix=='key.jade.' else 'UNIVERSAL')
+                add(site, prefix+name, number(tail[:300]), 'IN_GAME' if prefix in ('key.jade.', 'key.sincrown.') else 'UNIVERSAL')
         elif site == 'ModKeyMappings':
             for item in re.findall(r'ModItems\.(\w+):', body):
                 action = 'activate' if item=='HELIUM_FLAMINGO' else 'toggle'
@@ -256,12 +289,14 @@ def audit(write=False):
     counts, refs, classes, bodies = scan()
     rows = mappings(bodies)
     preset = {name: code(key) for name, key in PRESET.items()}
-    options = ''.join(f'key_{n}:{v}\n' for n,v in preset.items()) if write else OPTIONS.read_text('utf8')
+    options = PROFILE + ''.join(f'key_{n}:{v}\n' for n,v in preset.items()) if write else OPTIONS.read_text('utf8')
     actual = {}
-    legal = {code(k) for k in GLFW.values()}
-    for line in options.splitlines():
+    legal = {code(k) for k in GLFW.values()} | {'key.mouse.4', 'key.mouse.5'}
+    if not options.startswith(PROFILE):
+        raise ValueError('missing 1.21.1 data version or GUI scale')
+    for line in options.removeprefix(PROFILE).splitlines():
         name, _, value = line.partition(':')
-        if not name.startswith('key_') or name[4:] not in rows or name[4:] in actual or value not in legal:
+        if not name.startswith('key_') or name[4:] not in rows or name[4:] in actual or value.split(':')[0] not in legal or value.partition(':')[2] not in ('', 'CONTROL', 'ALT', 'SHIFT'):
             raise ValueError('invalid or duplicate option: '+line)
         actual[name[4:]] = value
     if actual != preset or (not write and json.loads(FALLBACK.read_text('utf8')) != actual):
@@ -279,6 +314,26 @@ def audit(write=False):
     conflicts = {k:v for k,v in world.items() if len(v)>1}
     if conflicts:
         raise ValueError(('world binding collision', conflicts))
+    by_key = defaultdict(list)
+    for name, (_, context, default) in rows.items():
+        value = actual.get(name, default)
+        if value == UNKNOWN:
+            continue
+        key, _, modifier = value.partition(':')
+        for other, ctx, other_mod in by_key[key]:
+            if context != 'GUI' or ctx != 'GUI' or modifier == other_mod:
+                raise ValueError(('duplicate input', key, name, other))
+        by_key[key].append((name, context, modifier))
+    # A universal Ctrl/Alt/Shift key conflicts with GUI shortcuts using it too.
+    for key, entries in by_key.items():
+        for _, context, mod in entries:
+            if not mod:
+                continue
+            for side in ('left', 'right'):
+                modifier_key = code(side + '.' + mod.lower())
+                for name, other, _ in by_key.get(modifier_key, []):
+                    if other == 'UNIVERSAL' or other == context or context == 'UNIVERSAL':
+                        raise ValueError(('modifier collision', key, mod, name))
     report = ['jar\tclasses\tkey_ref_classes\tfactory\tname\tcontext\tdefault\tpreset']
     for jar in ['Minecraft 1.21.1', *counts]:
         for entry in sorted(groups[jar]) or [('-',)*5]:
@@ -294,7 +349,7 @@ def audit(write=False):
     vanilla = len(groups['Minecraft 1.21.1'])
     print(f'PASS keys: {len(counts)} JARs, {sum(counts.values())} classes incl. nested, '
           f'{len(rows)-vanilla} mod + {vanilla} vanilla mappings; {len(actual)} options, '
-          f'{len(world)} bound world keys, 0 IN_GAME/UNIVERSAL conflicts')
+          f'{len(world)} bound world keys, 0 world or GUI collisions')
 
 if __name__ == '__main__':
     audit(write=True)

@@ -1,0 +1,4 @@
+{
+  "general": {"bossBarOverlapMode": "PUSH_DOWN", "hideFromTabList": true, "hideFromGUIs": true},
+  "overlay": {"overlayScale": 0.85, "autoScaleThreshold": 0.32, "overlayPosX": 0.5, "overlayPosY": 1.0, "overlayAnchorX": 0.5, "overlayAnchorY": 0.0}
+}

@@ -22,7 +22,8 @@ LOCK = ROOT/'manifests/resolved.json'
 
 def client_config(path):
     return path.relative_to(OVR).as_posix() in {
-        'options.txt', 'config/sincrown-client.toml', 'kubejs/config/sincrown_keys.json'
+        'options.txt', 'config/sincrown-client.toml', 'config/xaerohud.txt', 'config/jade/jade.json',
+        'config/irons_spellbooks-client.toml', 'config/ftbquests-client.snbt', 'kubejs/config/sincrown_keys.json'
     } or OVR/'kubejs/client_scripts' in path.parents
 
 def request(url, dest=None):

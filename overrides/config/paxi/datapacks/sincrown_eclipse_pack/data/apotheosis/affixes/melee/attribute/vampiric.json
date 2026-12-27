@@ -19,23 +19,28 @@
   "values": {
     "apotheosis:common": {
       "min": 0.00667,
-      "max": 0.01333
+      "max": 0.01333,
+      "step": 0.001332
     },
     "apotheosis:uncommon": {
       "min": 0.01333,
-      "max": 0.02
+      "max": 0.02,
+      "step": 0.001334
     },
     "apotheosis:rare": {
       "min": 0.02,
-      "max": 0.02667
+      "max": 0.02667,
+      "step": 0.001334
     },
     "apotheosis:epic": {
       "min": 0.02667,
-      "max": 0.03333
+      "max": 0.03333,
+      "step": 0.001332
     },
     "apotheosis:mythic": {
       "min": 0.03333,
-      "max": 0.04
+      "max": 0.04,
+      "step": 0.001334
     }
   }
 }

@@ -59,10 +59,13 @@ def configs():
             check(p.read_bytes()==(OVR/'defaultconfigs'/p.name).read_bytes(),'server config drift')
             target=dict(bossHealthMultiplier=1.6,bossDamageMultiplier=1.25,bossHealthCap=8192,
                         envyEssenceScale=1.0,greedWealthScale=1.0,wrathPowerScale=1.0,
-                        karmaPassiveScale=1.0,gluttonyPowerScale=1.0,gluttonyMaxScale=3.2,slothPowerScale=1.0,
+                        karmaPassiveScale=1.0,gluttonyPowerScale=1.0,gluttonyMaxScale=3.2,slothPowerScale=1.0,lustPowerScale=1.0,lustAllowAllyTransfer=False,
                         sinSeedEnabled=True,sinSeedChance=.8,sinSeedRadius=16,sinSeedPrimeRadius=20,sinSeedCooldownTicks=80)
             check(target.items()<=vals.items(),'pack balance drift')
-        else:check(vals.get('procFeedEnabled') is True,'proc feed disabled')
+        else:
+            check(vals['procFeedEnabled'] and vals['packHudLayout'], 'pack HUD disabled')
+            check('fromRight=true;' in read(OVR/'config/xaerohud.txt'), 'minimap over skills')
+            check(loads(read(OVR/'config/jade/jade.json'))['general']['bossBarOverlapMode']=='PUSH_DOWN', 'boss bar overlap')
     print(f"PASS config: {len(limits['server'])} server + {len(limits['client'])} client keys, bytecode types/ranges/enum, defaultconfigs identical")
 
 def quests():
@@ -75,6 +78,8 @@ def quests():
     for f,ch in tables.items():
         if f.parent.name!='chapters':continue
         chapters+=1;allids.append(ch['id']);check(ch['filename']==f.stem and lang['chapter.'+ch['id']+'.title'],f)
+        positions=[(q['x'], q['y']) for q in ch['quests']]
+        check(len(positions)==len(set(positions)), ('overlapping quests',f))
         for q in ch['quests']:
             k=q['id'];deps[k]=q.get('dependencies',[]);allids.append(k)
             check(q['tasks'] and lang['quest.'+k+'.title'] and lang['quest.'+k+'.quest_desc'],k)
@@ -87,7 +92,7 @@ def quests():
     check(all(re.fullmatch('[0-7][0-9A-F]{15}',k) and int(k,16)>0 for k in allids),'invalid ID')
     for k,ds in deps.items():check(set(ds)<=deps.keys(),(k,ds))
     list(TopologicalSorter(deps).static_order())
-    check({'sincrown:'+s for s in 'faceless_mimic gilded_sovereign blood_furnace_behemoth enter_banquet three_feast_seals star_eater_beelzebub enter_slumber three_clockwork_seals defeat_belphegor two_crowns three_crowns tri_sin_resonance'.split()}<=adv,'missing milestone')
+    check({'sincrown:'+s for s in 'faceless_mimic gilded_sovereign blood_furnace_behemoth enter_banquet three_feast_seals star_eater_beelzebub enter_slumber three_clockwork_seals defeat_belphegor enter_garden three_vow_seals defeat_asmodeus two_crowns three_crowns tri_sin_resonance'.split()}<=adv,'missing milestone')
     for res in adv:
         ns,name=res.split(':');resource='data/'+ns+'/advancement/'+name+'.json'
         if ns=='sincrown_pack':check((PACK/resource).is_file(),res)
@@ -199,7 +204,7 @@ def dependencies():
         expected={f.relative_to(OVR).as_posix():f for f in OVR.rglob('*') if f.is_file() and f.name not in excluded and not client_config(f)}
         with zipfile.ZipFile(server) as z:
             check(len(z.infolist())==len(expected) and set(z.namelist())==set(expected),'server ZIP side mismatch')
-            check(not any(Path(n).name in ('options.txt','sincrown_keys.json','sincrown_glossary.js') for n in z.namelist()),'client settings in server')
+            check(not any(Path(n).name in ('options.txt','sincrown_keys.json','sincrown_glossary.js','xaerohud.txt','jade.json','irons_spellbooks-client.toml','ftbquests-client.snbt') for n in z.namelist()),'client settings in server')
             for name,path in expected.items():
                 check(hashlib.sha256(z.read(name)).hexdigest()==digest(path,'sha256'),name)
         print('PASS server:',sum(n.endswith('.jar') for n in expected),'JARs, verified server-only archive contents')

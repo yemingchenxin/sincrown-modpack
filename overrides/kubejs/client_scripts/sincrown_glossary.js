@@ -1,4 +1,4 @@
-// A versionless options.txt can go through the old numeric LWJGL data fixer.
+// Fallback for launchers which discard options.txt.
 // Recover only the pack keys on a fresh profile. Never reapply after a reset.
 (() => {
   const Minecraft = Java.loadClass('net.minecraft.client.Minecraft')
@@ -23,7 +23,8 @@
     if (keys.length && keys.every(mapping => mapping.isDefault())) {
       keys.forEach(mapping => {
         const code = String(preset[String(mapping.getName())])
-        mapping.setKeyModifierAndCode(Modifier.NONE, Input.getKey(code))
+        const parts = code.split(':')
+        mapping.setKeyModifierAndCode(parts.length > 1 ? Modifier.valueFromString(parts[1]) : Modifier.NONE, Input.getKey(parts[0]))
       })
       Mapping.resetMapping()
       options.save()
