@@ -1,8 +1,8 @@
-# 罪冕：蚀天 · SinCrown: Eclipse Pack v5
+# 罪冕：蚀天 · SinCrown: Eclipse Pack v6
 
-[下载整合包 v5](https://github.com/yemingchenxin/sincrown-modpack/releases/tag/v5) · 整合包版本 `v5`，内置罪冕 `0.7.0`（协议 13）。整合包独立按 v1、v2、v3、v4、v5 递增，联机双方须同步升级。HMCL 联机双方都导入 `.mrpack`，只有独立开服才用 `-server.zip`。GitHub 自动生成的 Source code 不是启动器安装包。
+[下载整合包 v6](https://github.com/yemingchenxin/sincrown-modpack/releases/tag/v6) · 整合包版本 `v6`，内置罪冕 `0.7.1`（协议 13）。整合包独立按 v1、v2、v3、v4、v5、v6 递增，联机双方须同步升级。HMCL 联机双方都导入 `.mrpack`，只有独立开服才用 `-server.zip`。GitHub 自动生成的 Source code 不是启动器安装包。
 
-本版新增色欲途径、残香花苑与阿斯蒙蒂斯，保留暴怒燃血与续航调整。任务书新增三项花苑任务，分开钟域和满序路线。默认禁用友方代伤。跨维度罪种默认开启。**升级前请备份世界，联机双方同时升级。** 罪域外的生物首次加载时有 80% 概率携带罪种，村民、商人、驯服宠物和命名生物也可能被替换。施法成功或业力增长会唤醒附近罪种，原罪者可引发范围连锁。服主可设置 `sinSeedEnabled = false` 关闭。详见 [平衡表](BALANCING.md)。
+本版强化色欲单体反伤、蓄痛与护盾。普攻深层标记者即可攒痴痛；牵丝换步后命中唯一标记者，绯丝不断会追加穿甲伤害。保留 v5 的任务、快捷键与 HUD 预设。默认禁用友方代伤。跨维度罪种默认开启。**升级前请备份世界，联机双方同时升级。** 罪域外的生物首次加载时有 80% 概率携带罪种，村民、商人、驯服宠物和命名生物也可能被替换。施法成功或业力增长会唤醒附近罪种，原罪者可引发范围连锁。服主可设置 `sinSeedEnabled = false` 关闭。详见 [平衡表](BALANCING.md)。
 
 业力会增强主途径被动，暴食可参与共鸣。仓储仍使用 Refined Storage 2.0.10。客户端可在 `config/sincrown-client.toml` 调整 `hudScale`（0.5–1.5）和 `hudOpacity`（0.2–1），独立切换技能栏、目标面板、横幅、脉冲与被动快报。小屏幕会自动限制放大比例。联机双方请同步更新。
 
@@ -10,7 +10,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · 64 位 **Java 21**。一至四�
 
 ## 直接开始
 
-1. 在 Prism Launcher 创建实例 → 导入；Modrinth App 创建实例 → 从文件导入；PCL2 / HMCL 使用支持 Modrinth 格式的版本，将 `dist/SinCrown-Eclipse-Pack-v5.mrpack` 拖入或选择导入整合包。选择 Java 21。**当前脚本默认导出 47 个 CDN 下载项，内嵌 9 个 JAR**：灾变、机械动力、Simply Swords、Iron's Spells 'n Spellbooks，以及罪冕、FTB 三件套和暮色森林。启动器无需再单独下载这四个大模组。若不识别 `.mrpack`，手动新建 1.21.1 / NeoForge 21.1.268 隔离实例，退出后将本工程**已拉取完成**的 `overrides/` 内全部目录和 `options.txt`直接复制到游戏目录，不要多套一层 `overrides`。
+1. 在 Prism Launcher 创建实例 → 导入；Modrinth App 创建实例 → 从文件导入；PCL2 / HMCL 使用支持 Modrinth 格式的版本，将 `dist/SinCrown-Eclipse-Pack-v6.mrpack` 拖入或选择导入整合包。选择 Java 21。**当前脚本默认导出 47 个 CDN 下载项，内嵌 9 个 JAR**：灾变、机械动力、Simply Swords、Iron's Spells 'n Spellbooks，以及罪冕、FTB 三件套和暮色森林。启动器无需再单独下载这四个大模组。若不识别 `.mrpack`，手动新建 1.21.1 / NeoForge 21.1.268 隔离实例，退出后将本工程**已拉取完成**的 `overrides/` 内全部目录和 `options.txt`直接复制到游戏目录，不要多套一层 `overrides`。
 2. **客户端和服务端默认都包含[暮色森林 4.8.3345（CurseForge 官方文件）](https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest/files/7797302)。** HMCL 联机时房主与朋友分别导入同一份新版 `.mrpack`，无需额外放入 JAR。请新建隔离实例以免混用。世界达到位阶 II 后可进入暮色森林。
 3. 初始配置关闭可选 Sound Physics 下载，保留六域原始立体声。若要装目标版本下的测试版，见下方开关。新实例自带下表预设；旧实例请在「选项 → 控制 → 按键」逐项调整，保留自己的画面和音量设置。
 4. 进入生存世界，核对《罪冕启示录》与 FTB 任务书各一本、四份鸡蛋三明治。启示录由主模组发放，其他物资按世界和 UUID 记一次。FTB 任务书在 `config/ftbquests/quests/lang/zh_cn.snbt`，非中文客户端也回退到中文。手动勾选是实践清单；击杀、世界里程碑和三罪共鸣以实际进度判定。
@@ -36,7 +36,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · 64 位 **Java 21**。一至四�
 |任务书切章、缩放、搜索|Ctrl + 左右、Ctrl + 上下、Ctrl + 小键盘除号|
 |精妙背包排序、神化比较装备|F10、右 Shift|
 
-**推荐新建 v5 实例再迁移世界。** 旧版 `options.txt` 和配置会覆盖新版布局。需要保留个人设置时，先备份，在关游戏后只合并新版的 `key_` 行和 GUI、聊天参数，原文件保留唯一 `version:3955` 行。同步 `config/` 中的 `sincrown-client.toml`、`xaerohud.txt`、`jade/jade.json`、`irons_spellbooks-client.toml` 和 `ftbquests-client.snbt`。不要直接复制旧 `config/`。服务端不含上述客户端预设。
+**推荐新建 v6 实例再迁移世界。** 旧版 `options.txt` 和配置会覆盖新版布局。需要保留个人设置时，先备份，在关游戏后只合并新版的 `key_` 行和 GUI、聊天参数，原文件保留唯一 `version:3955` 行。同步 `config/` 中的 `sincrown-client.toml`、`xaerohud.txt`、`jade/jade.json`、`irons_spellbooks-client.toml` 和 `ftbquests-client.snbt`。不要直接复制旧 `config/`。服务端不含上述客户端预设。
 
 GUI 默认缩放 2，指引和技能靠左，Jade 避开 Boss 条，右上角保留药水、地图和坐标；战力面板默认战斗时显示，空间不足时轮显或让位给战斗快报。`Shift+O` 切换战力显示，单按 `O` 查术语。关闭原版移动教学弹窗，进入世界后按 F6 查看任务。为避免一次按键触发多个操作，任务编辑、JEI 作弊及部分重复鼠标快捷键不预绑；**JEI 查配方和用途请用逗号、句号或鼠标侧键**。
 
@@ -62,7 +62,7 @@ GUI 默认缩放 2，指引和技能靠左，Jade 避开 Boss 条，右上角保
 ## 联机与开服
 
 1. 在独立空目录，用 Java 21 执行 `java -jar neoforge-21.1.268-installer.jar --installServer`，安装器从 NeoForge 官方获取。Windows 执行 `run.bat`，Linux 用 `sh run.sh`。首次生成 EULA 后自行阅读并同意才继续。停服。
-2. 解压 `dist/SinCrown-Eclipse-Pack-v5-server.zip` 到该目录，`mods/`、`config/`、`defaultconfigs/`、`kubejs/` 与启动脚本同级。ZIP 已排除客户端专用 JAR，不含 Java 或加载器。两端已内置相同版本的暮色森林。启动后使用相同版本客户端加入，FTB Teams 建队。
+2. 解压 `dist/SinCrown-Eclipse-Pack-v6-server.zip` 到该目录，`mods/`、`config/`、`defaultconfigs/`、`kubejs/` 与启动脚本同级。ZIP 已排除客户端专用 JAR，不含 Java 或加载器。两端已内置相同版本的暮色森林。启动后使用相同版本客户端加入，FTB Teams 建队。
 3. 新世界使用 `defaultconfigs/sincrown-server.toml`，已有世界先备份，停服同步到 `<世界>/serverconfig/sincrown-server.toml`，按实例实际配置核对。TOML 和 startup 脚本需重启；数据包与 server 脚本可 `/reload`。不要将测试调阶命令用于正式世界。
 4. 测试档 OP（等级 2）检查 `/datapack list enabled`、`/sincrown tier get`、`/scoreboard players get #tier sc_world`、`/sincrown stats`。用 `/sincrown tier set 2`、`4`、`1` 检验门禁、公告与降阶；已通关任意三域时灾变仍开放。进度不可逆，标签随当前位阶变化。检查 `logs/latest.log`、KubeJS 启动及服务脚本日志。静态验收不替代实际开服测试。
 

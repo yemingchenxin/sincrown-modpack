@@ -1,4 +1,4 @@
-# 四幕平衡表 · 整合包 v5 / 罪冕 0.7.0
+# 四幕平衡表 · 整合包 v6 / 罪冕 0.7.1
 
 ## 罪种（v3）
 
@@ -34,7 +34,7 @@
 
 ## 相对主模组默认值
 
-正向业力 1 → 0.85；仅罪冕魔君生命 1 → 1.6、伤害 1 → 1.25、生命上限 4096 → 8192。嫉妒精粹 `envyEssenceScale`、贪婪购买力 `greedWealthScale`、暴怒熔炉 `wrathPowerScale`、懒惰 `slothPowerScale`、色欲 `lustPowerScale`、暴食 `gluttonyPowerScale` 和业力成长 `karmaPassiveScale` 均用原值 1.0，体型上限 `gluttonyMaxScale` 为 3.2。友方代伤 `lustAllowAllyTransfer` 默认关闭。共鸣 1 → 1.35，跨系被动维持 0.45，主动 0.70 → 0.75；无序业力每点 150 → 180。第三方精英自动识别继续开启。三罪 POST 只给在线参与者 8 秒迅捷 II 与抗性 I，不追加伤害。
+正向业力 1 → 0.85；仅罪冕魔君生命 1 → 1.6、伤害 1 → 1.25、生命上限 4096 → 8192。嫉妒精粹 `envyEssenceScale`、贪婪购买力 `greedWealthScale`、暴怒熔炉 `wrathPowerScale`、懒惰 `slothPowerScale`、色欲 `lustPowerScale`、暴食 `gluttonyPowerScale` 和业力成长 `karmaPassiveScale` 均用原值 1.0，体型上限 `gluttonyMaxScale` 为 3.2。友方代伤 `lustAllowAllyTransfer` 默认关闭。主修色欲常态转移上限 65%，剧场 75%。觉醒后单敌代伤为转出量的 2.2 倍，再按主业力成长；队友份额不放大。近战实伤的 25% 积为痴痛，绯红盾上限为 26。共鸣 1 → 1.35，跨系被动维持 0.45，主动 0.70 → 0.75；无序业力每点 150 → 180。第三方精英自动识别继续开启。三罪 POST 只给在线参与者 8 秒迅捷 II 与抗性 I，不追加伤害。
 
 ## 经济与爆发
 

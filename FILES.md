@@ -1,16 +1,16 @@
-# 整合包 v5 逐文件清单 · 罪冕 v0.7.0
+# 整合包 v6 逐文件清单 · 罪冕 v0.7.1
 
 导出时：56 个 JAR；37 个 Modrinth 主项 + 14 个依赖，FTB 官方 Maven 3 个，主模组本地 1 个。暮色森林 4.8.3345 本地 1 个，已内置两端，Sound Physics 为预发布选装。
-本清单对应组装后的本地工程。`dist/` 中的两个包附在 GitHub v5 发布页；`modrinth.index.json` 和其余外部依赖由脚本生成、下载。`.work/` 为本机临时目录，不参与交付。
+本清单对应组装后的本地工程。`dist/` 中的两个包附在 GitHub v6 发布页；`modrinth.index.json` 和其余外部依赖由脚本生成、下载。`.work/` 为本机临时目录，不参与交付。
 
-验收：56 个客户端模组、48 个服务端模组，47 CDN + 9 内嵌。5 章 62 任务、191 个唯一 ID、70 条无环依赖。197 个模组和 34 个原版键位；使用隔离的 1.21.1 客户端核对按键和 HUD，未做真实多人联机。
+验收：56 个客户端模组、48 个服务端模组，47 CDN + 9 内嵌。5 章 62 任务、191 个唯一 ID、70 条无环依赖。197 个模组和 34 个原版键位；本版通过静态校验和脚本模拟，未进行整合包实机联机测试。
 
 ## SHA-256
 
 - `twilightforest-1.21.1-4.8.3345-universal.jar`：`493da16d10210f9f53a3c33b3d8fcb4ae9b14016ee420d753c894562bd9aba35`
-- `sincrown-0.7.0.jar`：`b844186d37bfb50c74d192ca0952974a9ff4213964a5c53a7817b222f7b6588f`
-- `SinCrown-Eclipse-Pack-v5-server.zip`：`5b4d30e5621f05fe8c29970aae25973211c064a070e8504dc13db9384a153309`
-- `SinCrown-Eclipse-Pack-v5.mrpack`：`7d62fe8502255229f4dec3699ac9edfab4144a38c508fcc896fb3cb9df62c7ff`
+- `sincrown-0.7.1.jar`：`e890f15f03cdfa47c2128e37935f0109b66515afc63b2e7de4386c371d839f9d`
+- `SinCrown-Eclipse-Pack-v6-server.zip`：`f82914c470ef7bd999cdc535bf1653589e221aebc48f774a2eeb574962ac7572`
+- `SinCrown-Eclipse-Pack-v6.mrpack`：`16c7255b2855d1a4b9466504d0751b5ae12425c55f672260e8baed225fe81ffb`
 
 ## 工程与产物（111）
 
@@ -18,8 +18,8 @@
 |---|---|
 |`.gitignore`|排除外部模组、缓存和导出物|
 |`BALANCING.md`|目标区间、经济与词缀调优|
-|`dist/SinCrown-Eclipse-Pack-v5-server.zip`|服务端部署包|
-|`dist/SinCrown-Eclipse-Pack-v5.mrpack`|客户端导入包|
+|`dist/SinCrown-Eclipse-Pack-v6-server.zip`|服务端部署包|
+|`dist/SinCrown-Eclipse-Pack-v6.mrpack`|客户端导入包|
 |`FILES.md`|逐文件清单及静态验收记录|
 |`manifests/keybindings.tsv`|全量字节码按键审计、上下文和预设对照|
 |`manifests/mods.json`|六组模组、来源、两端、用途和手动放置指引|
@@ -108,7 +108,7 @@
 |`overrides/mods/rhino-2101.2.7-build.85.jar`|KubeJS 脚本引擎 Rhino · both|
 |`overrides/mods/simplyswords-neoforge-1.70.2-1.21.1.jar`|异型武器与流派 · both|
 |`overrides/mods/SimplyTooltips-neoforge-0.1.5.jar`|神兵提示库 · both|
-|`overrides/mods/sincrown-0.7.0.jar`|世界堕落位阶、六罪与跨系技能 · both|
+|`overrides/mods/sincrown-0.7.1.jar`|世界堕落位阶、六罪与跨系技能 · both|
 |`overrides/mods/sodium-neoforge-0.8.15+mc1.21.1.jar`|区块渲染 · client|
 |`overrides/mods/sophisticatedbackpacks-1.21.1-3.26.27.2292.jar`|远征背包 · both|
 |`overrides/mods/sophisticatedcore-1.21.1-1.5.52.2544.jar`|精妙系列共享库 · both|
