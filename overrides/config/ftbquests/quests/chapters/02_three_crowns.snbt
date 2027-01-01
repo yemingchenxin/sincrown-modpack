@@ -1,7 +1,7 @@
 {
   id: "5C040000000000C8",
   filename: "02_three_crowns",
-  order_index: 1,
+  order_index: 2,
   group: "",
   default_quest_shape: "circle",
   quest_links: [],
@@ -11,12 +11,13 @@
       x: 0.0,
       y: 0.0,
       dependencies: [
-        "5C0400000000006C"
+        "5C08000000000002"
       ],
       tasks: [
         {
           id: "5C040000000004B1",
-          type: "checkmark"
+          type: "advancement",
+          advancement: "sincrown_pack:awaken"
         }
       ],
       rewards: [

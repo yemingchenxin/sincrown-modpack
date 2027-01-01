@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "sincrown:blood_cinder"
+    },
+    {
+      "item": "simplyswords:runic_tablet"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "minecraft:iron_axe"
+    },
+    {
+      "item": "minecraft:obsidian"
+    },
+    {
+      "item": "sincrown:blood_cinder"
+    }
+  ],
+  "result": {
+    "id": "sincrown:cinder_greataxe",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "simplyswords"
+    }
+  ]
+}

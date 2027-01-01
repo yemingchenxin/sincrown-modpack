@@ -1,7 +1,7 @@
 {
   id: "5C0400000000012C",
   filename: "03_arcana_and_arms",
-  order_index: 2,
+  order_index: 3,
   group: "",
   default_quest_shape: "circle",
   quest_links: [],
@@ -11,7 +11,7 @@
       x: 0.0,
       y: 0.0,
       dependencies: [
-        "5C04000000000066"
+        "5C08000000000001"
       ],
       tasks: [
         {
@@ -74,7 +74,7 @@
       x: 0.0,
       y: 2.0,
       dependencies: [
-        "5C04000000000066"
+        "5C08000000000001"
       ],
       tasks: [
         {

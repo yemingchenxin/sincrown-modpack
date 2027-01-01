@@ -6,5 +6,5 @@ PlayerEvents.loggedIn(e => {
   if (Platform.isLoaded('ftbquests') && !p.inventory.contains(Item.of('ftbquests:book'))) p.give(Item.of('ftbquests:book'))
   if (Platform.isLoaded('farmersdelight')) p.give(Item.of('farmersdelight:egg_sandwich', 4))
   e.server.persistentData.putBoolean(key, true)
-  p.tell(Text.of('§5【罪冕】§fK 技能 · J 指引 · O 术语 · Shift+O 数值'))
+  p.tell(Text.of('§5【罪冕】§fF6 打开任务书 → 蚀天之路 · K 技能 · O 术语 · Shift+O 数值'))
 })

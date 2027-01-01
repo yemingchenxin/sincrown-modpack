@@ -1,6 +1,5 @@
-# 整合包：O 术语速查，Shift + O 切换数值栏，J 折叠引导；边缘光强度设为 0 可关闭。
+# 整合包：O 术语速查，Shift + O 切换数值栏，F6 任务书；边缘光强度设为 0 可关闭。
 statPanelMode = "COMBAT_ONLY"
-guidanceTrackerEnabled = true
 vignetteIntensity = 0.65
 floatingFeedbackEnabled = true
 slumberStarsEnabled = true
@@ -16,3 +15,9 @@ hudSkillBarEnabled = true
 hudTargetPanelEnabled = true
 hudBannersEnabled = true
 hudPulseAnimationsEnabled = true
+damageNumbersEnabled = true
+vfxAuraIntensity = 1.0
+vfxRefraction = true
+vfxWeaponTrails = true
+vfxQuality = 4
+nativeRealmSkies = true

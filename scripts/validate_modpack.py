@@ -57,7 +57,7 @@ def configs():
             if typ is str:check(v in modes,(v,modes))
         if side=='server':
             check(p.read_bytes()==(OVR/'defaultconfigs'/p.name).read_bytes(),'server config drift')
-            target=dict(bossHealthMultiplier=1.6,bossDamageMultiplier=1.25,bossHealthCap=8192,
+            target=dict(crownDominance=True,bossHealthMultiplier=1.6,bossDamageMultiplier=1.25,bossHealthCap=8192,
                         envyEssenceScale=1.0,greedWealthScale=1.0,wrathPowerScale=1.0,
                         karmaPassiveScale=1.0,gluttonyPowerScale=1.0,gluttonyMaxScale=3.2,slothPowerScale=1.0,lustPowerScale=1.0,lustAllowAllyTransfer=False,
                         sinSeedEnabled=True,sinSeedChance=.8,sinSeedRadius=16,sinSeedPrimeRadius=20,sinSeedCooldownTicks=80)
@@ -88,11 +88,22 @@ def quests():
                 if task['type']=='advancement':adv.add(task['advancement'])
                 if task['type']=='item':items.add(task['item']['id'])
             allids.extend(r['id'] for r in q.get('rewards',[]))
-    check(chapters==5 and len(allids)==len(set(allids)),Counter(allids).most_common(2))
+    check(chapters==7 and len(allids)==len(set(allids)),Counter(allids).most_common(2))
     check(all(re.fullmatch('[0-7][0-9A-F]{15}',k) and int(k,16)>0 for k in allids),'invalid ID')
     for k,ds in deps.items():check(set(ds)<=deps.keys(),(k,ds))
     list(TopologicalSorter(deps).static_order())
-    check({'sincrown:'+s for s in 'faceless_mimic gilded_sovereign blood_furnace_behemoth enter_banquet three_feast_seals star_eater_beelzebub enter_slumber three_clockwork_seals defeat_belphegor enter_garden three_vow_seals defeat_asmodeus two_crowns three_crowns tri_sin_resonance'.split()}<=adv,'missing milestone')
+    route=tables[Q/'chapters/00_eclipse_road.snbt']
+    check(route['order_index']==0 and len(route['quests'])==16,'route entry')
+    for i,node in enumerate(route['quests']):
+        check(node['tasks'][0]['type']=='advancement','manual route')
+        if 0<i<10:check(node['dependencies']==[route['quests'][i-1]['id']],'broken main path')
+    for name in ('forge','provision','kitchen','factory'):
+        entry=loads(read(PACK/f'data/sincrown_pack/advancement/{name}.json'))
+        check(entry['requirements']==[list(entry['criteria'])],name)
+        for criterion in entry['criteria'].values():
+            recipe=criterion['conditions']['recipe_id'].split(':')[1]
+            check((PACK/f'data/sincrown_pack/recipe/{recipe}.json').is_file(),recipe)
+    check({'sincrown:'+s for s in 'faceless_mimic gilded_sovereign blood_furnace_behemoth enter_banquet three_feast_seals star_eater_beelzebub enter_slumber three_clockwork_seals defeat_belphegor enter_garden three_vow_seals defeat_asmodeus two_crowns three_crowns defeat_lucifer tri_sin_resonance'.split()}<=adv,'missing milestone')
     for res in adv:
         ns,name=res.split(':');resource='data/'+ns+'/advancement/'+name+'.json'
         if ns=='sincrown_pack':check((PACK/resource).is_file(),res)
@@ -122,6 +133,8 @@ def assets(z,adv,items):
     files=set(z.namelist());prefix='data/sincrown/'
     reg=b''.join(z.read('com/sincrown/'+s+'.class') for s in (
         'registry/ModBlocks','registry/EnvyItems','registry/GreedItems','registry/WrathItems',
+        'registry/GluttonyItems','registry/SlothItems','registry/LustItems','pride/PrideItems',
+        'garden/GardenRealm','banquet/RotBanquet','firmament/FirmamentRealm','slumber/SlumberRealm',
         'rift/MirrorRift','treasury/SunkenTreasury','fissure/CinderFissure'))
     entities=b''.join(z.read('com/sincrown/'+s+'.class') for s in ('envy/MirrorMob','treasury/TreasuryMob','fissure/FissureMob'))
     def literal(name,code):
@@ -135,7 +148,18 @@ def assets(z,adv,items):
             token=v if type(v)==str else v['id'];ns=token.lstrip('#').split(':')[0]
             if ns not in ('minecraft','sincrown','sincrown_pack'):
                 check(isinstance(v,dict) and v.get('required') is False,(path,v));entries+=1
-    check(tags==8,'expected 8 SinCrown tags')
+    check(tags==9,'expected 9 SinCrown tags')
+    resources=set()
+    for jar in MODS.glob('*.jar'):
+        with zipfile.ZipFile(jar) as archive: resources.update(archive.namelist())
+    recipes=list((PACK/'data/sincrown_pack/recipe').glob('*.json'))
+    check(len(recipes)==12,'expedition recipes')
+    for path in recipes:
+        recipe=loads(read(path))
+        check(1<=len(recipe['ingredients'])<=9,path)
+        for ref in [recipe['result']['id'],*[i['item'] for i in recipe['ingredients'] if 'item' in i]]:
+            ns,item=ref.split(':')
+            if ns!='minecraft':check(f'assets/{ns}/models/item/{item}.json' in resources,(path,ref))
     refs=set();typed=set()
     for lang in ('zh_cn','en_us'):
         loads(z.read(f'assets/sincrown/patchouli_books/apocalypse_book/{lang}/entries/glossary.json'))
@@ -143,7 +167,10 @@ def assets(z,adv,items):
         if not f.is_file(): continue
         for match in re.finditer(r'(#?)sincrown:([a-z0-9_/.-]+)',read(f)):
             tag,name=match.groups();ref='sincrown:'+name;refs.add(ref)
-            if f.name=='sincrown_glossary.js':
+            if name=='ascended' and f.name=='ascend.json':
+                check(literal(name,reg) and b'sincrown:ascended' in z.read(prefix+'recipe/ascend_blade.json'),ref)
+                typed.add(('component',ref))
+            elif f.name=='sincrown_glossary.js':
                 check(name in ('apocalypse_book','glossary'),ref)
                 typed.add(('book',ref))
             elif tag:check(any(i.endswith('/'+name+'.json') and i.startswith(prefix+'tags/') for i in files),ref)
@@ -174,8 +201,16 @@ def dependencies():
     jars=list(MODS.glob('*.jar'));available={'minecraft','neoforge'};required=set()
     local={'mods/'+m['filename']:m for m in mods if m['source'] in ('local','curseforge') or m.get('maven')}
     all_paths=rows_by_path.keys() | local.keys()
-    check(not (rows_by_path.keys() & local.keys()) and len(all_paths)==56+int(lock['beta'])
+    check(not (rows_by_path.keys() & local.keys()) and len(all_paths)==58+int(lock['beta'])
           and all_paths=={'mods/'+j.name for j in jars},'local JAR set differs from release manifest')
+    shaders={'shaderpacks/'+r['filename']:r for r in MAN['shaders']}
+    check(len(shaders)==3,'shader selection')
+    for path,row in shaders.items():
+        f=OVR/path
+        check(row['side']=='client' and f.stat().st_size==row['size'] and all(digest(f,k)==row[k] for k in ('sha1','sha512')),path)
+        with zipfile.ZipFile(f) as z:
+            check('shaders/shaders.properties' in z.namelist() and z.testzip() is None,path)
+    check('shaderPack='+MAN['shaders'][0]['filename'] in read(OVR/'config/iris.properties').splitlines(),'Iris preset')
     def collect(z):
         if 'META-INF/neoforge.mods.toml' in z.namelist():
             data=tomllib.loads(z.read('META-INF/neoforge.mods.toml').decode('utf-8-sig'))
@@ -200,10 +235,11 @@ def dependencies():
     base='SinCrown-Eclipse-Pack-'+MAN['version']
     check((dist/(base+'-server.zip')).is_file() and (dist/(base+'.mrpack')).is_file(),'missing release archives')
     for server in dist.glob(base+'-server.zip'):
-        excluded={r['filename'] for r in rows if r['side']=='client'}
+        excluded={r['filename'] for r in [*rows,*local.values()] if r['side']=='client'}
         expected={f.relative_to(OVR).as_posix():f for f in OVR.rglob('*') if f.is_file() and f.name not in excluded and not client_config(f)}
         with zipfile.ZipFile(server) as z:
             check(len(z.infolist())==len(expected) and set(z.namelist())==set(expected),'server ZIP side mismatch')
+            check(not any(n.startswith(('config/paxi/resourcepack', 'shaderpacks/', 'mods/iris-', 'mods/sodium-', 'config/iris.')) for n in z.namelist()),'client graphics on server')
             check(not any(Path(n).name in ('options.txt','sincrown_keys.json','sincrown_glossary.js','xaerohud.txt','jade.json','irons_spellbooks-client.toml','ftbquests-client.snbt') for n in z.namelist()),'client settings in server')
             for name,path in expected.items():
                 check(hashlib.sha256(z.read(name)).hexdigest()==digest(path,'sha256'),name)
@@ -216,8 +252,15 @@ def dependencies():
             check(idx==loads(read(ROOT/'modrinth.index.json')) and idx['formatVersion']==1 and idx['versionId']==MAN['version'] and idx['dependencies']=={'minecraft':'1.21.1','neoforge':'21.1.268'},'index')
             paths={r['path'] for r in idx['files']}
             jars_in_zip={n.removeprefix('overrides/') for n in names if n.startswith('overrides/mods/') and n.endswith('.jar')}
-            check(not paths & jars_in_zip and paths | jars_in_zip==all_paths, 'CDN/embedded overlap or incomplete coverage')
+            check(not paths & jars_in_zip and paths | jars_in_zip==all_paths | shaders.keys() and shaders.keys()<=paths, 'CDN/embedded overlap or incomplete coverage')
             check('overrides/options.txt' in names,'missing client options')
+            check([s for s in z.read('overrides/options.txt').decode().splitlines() if s.startswith('lang:')] == ['lang:zh_cn'], 'default language')
+            paxi = 'overrides/config/paxi/'
+            check('sincrown_zh' in loads(z.read(paxi+'resourcepack_load_order.json'))['loadOrder'], 'translation pack order')
+            zhpack = paxi+'resourcepacks/sincrown_zh/'
+            check(loads(z.read(zhpack+'pack.mcmeta'))['pack']['pack_format']==34, 'language pack format')
+            translations = loads(z.read(zhpack+'assets/sincrown_zh/lang/zh_cn.json'))
+            check(all(isinstance(v,str) and v.strip() for v in translations.values()) and translations.get('gui.xaero_open_map')=='打开世界地图','Chinese translations')
             for path in jars_in_zip:
                 row=local.get(path) or rows_by_path[path]
                 alg='sha256' if 'sha256' in row else 'sha512'
@@ -226,9 +269,10 @@ def dependencies():
                     while chunk:=stream.read(1048576):h.update(chunk)
                     check(h.hexdigest()==row[alg],('embedded digest',path))
             check(len(paths)==len(idx['files']),'index duplicates')
-            check(paths<=rows_by_path.keys(),('unlocked index paths',paths-rows_by_path.keys()))
+            downloads=rows_by_path | shaders
+            check(paths<=downloads.keys(),('unlocked index paths',paths-rows_by_path.keys()))
             for entry in idx['files']:
-                row=rows_by_path[entry['path']]
+                row=downloads[entry['path']]
                 check(entry['fileSize']==row['size'] and all(entry['hashes'][k]==row[k] for k in ('sha1','sha512')),entry['path'])
                 env={k:'required' if row['side'] in ('both',k) else 'unsupported' for k in ('client','server')}
                 check(entry['downloads']==[row['url']] and entry['env']==env,entry['path'])

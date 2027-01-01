@@ -1,4 +1,5 @@
 version:3955
+lang:zh_cn
 guiScale:2
 tutorialStep:none
 chatScale:0.85
@@ -13,10 +14,12 @@ key_key.sincrown.slot_3:key.keyboard.z
 key_key.sincrown.slot_4:key.keyboard.b
 key_key.sincrown.tree:key.keyboard.k
 key_key.sincrown.greed_vault:key.keyboard.h
-key_key.sincrown.guidance:key.keyboard.j
 key_key.sincrown.live_stats:key.keyboard.o
 key_key.irons_spellbooks.spellbook_cast:key.keyboard.c
 key_key.irons_spellbooks.spell_wheel:key.keyboard.left.alt
+key_iris.keybind.shaderPackSelection:key.keyboard.f12
+key_iris.keybind.toggleShaders:key.keyboard.unknown
+key_iris.keybind.reload:key.keyboard.unknown
 key_key.irons_spellbooks.spell_bar_modifier:key.keyboard.unknown
 key_keybinds.bettercombat.feint:key.keyboard.x
 key_key.curios.open.desc:key.keyboard.g

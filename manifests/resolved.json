@@ -1,5 +1,5 @@
 {
-  "manifest": "3bfae6fea03e5ce55c9331782492f63db068b2bf0a75905f390f3783fdd307448784b92e3b489713a9de3046f52df87843bd3c0c2ab5eb1c1f859387d5be2372",
+  "manifest": "30e1f7a8a94fa767bb596f86a4d1e7093b0e560a5293fd058cf90d766b13a4bff3c78ea59e1d31df37f42d24b57e8ed079b6f23b9ceb61b302505d98ff31f0c5",
   "beta": false,
   "rows": [
     {
@@ -435,18 +435,6 @@
       ]
     },
     {
-      "project": "AANobbMI",
-      "version": "npJ9iftz",
-      "slug": "sodium",
-      "side": "client",
-      "filename": "sodium-neoforge-0.8.15+mc1.21.1.jar",
-      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/npJ9iftz/sodium-neoforge-0.8.15%2Bmc1.21.1.jar",
-      "size": 1298426,
-      "sha1": "68c5a80d9b4d9a11ff585862cc2ad4b5d44f1d2e",
-      "sha512": "6908e26136de93527135ac8985e2db6908a44f4d6177caae384a435a9cc1ca5f8f9bea8caa074ccee683284c5ee3512d30129011ae990eebacdab7a5ef8715a4",
-      "deps": []
-    },
-    {
       "project": "gvQqBUqZ",
       "version": "DDUrRVCA",
       "slug": "lithium",
@@ -764,6 +752,35 @@
       "sha1": "b1d5563f4e3db9ec4a4a2b371560aa171d6de237",
       "sha512": "64a26f73e3299ad09b350d3421e3f97a5ccd158d1936fb50fc57f3c88bf6fd33814568bf43a0886f79ada4be65d65d232d9e20a901833150ec5b89a01c46d459",
       "deps": []
+    },
+    {
+      "project": "AANobbMI",
+      "version": "Pb3OXVqC",
+      "slug": "sodium",
+      "side": "client",
+      "filename": "sodium-neoforge-0.6.13+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/Pb3OXVqC/sodium-neoforge-0.6.13%2Bmc1.21.1.jar",
+      "size": 1162994,
+      "sha1": "38af70fa4dc4b2aaac636e92fdba3bedd5a025e1",
+      "sha512": "ce58f34d05d96c0a109a5cea23c741f6bdb2e6be31fc087c5989274cefca5f10ba0c08c62083cf554a51f2c7667bf46e4164383f675c844e77633aef2659996b",
+      "deps": []
+    },
+    {
+      "project": "YL57xq9U",
+      "version": "t3ruzodq",
+      "slug": "iris",
+      "side": "client",
+      "filename": "iris-neoforge-1.8.12+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/t3ruzodq/iris-neoforge-1.8.12%2Bmc1.21.1.jar",
+      "size": 2438548,
+      "sha1": "a3e6355915c7d3b2bc392724795113e51d289378",
+      "sha512": "57b8026a3c3c433cf6123d63dc6ce7e11f6d480a72926370db1fc7f2b06059bc16a753ecd7e7af659c19e90b592103196b0e89585ce4f0744a4ca433f59bcf1a",
+      "deps": [
+        {
+          "project": "AANobbMI",
+          "pin": "Pb3OXVqC"
+        }
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "name": "SinCrown: Eclipse Pack",
-  "version": "v6",
+  "version": "v9",
   "minecraft": "1.21.1",
   "neoforge": "21.1.268",
   "java": 21,
@@ -12,9 +12,9 @@
         "side": "both",
         "required": true,
         "source": "local",
-        "purpose": "世界堕落位阶、六罪与跨系技能",
-        "filename": "sincrown-0.7.1.jar",
-        "sha256": "e890f15f03cdfa47c2128e37935f0109b66515afc63b2e7de4386c371d839f9d"
+        "purpose": "七罪途径、王庭终局与远征联动",
+        "filename": "sincrown-0.9.0.jar",
+        "sha256": "2517c78d5a982a9075f012f552eb6543a575c75c565b82cd6def110a9440496c"
       },
       {
         "slug": "curios",
@@ -283,12 +283,33 @@
     ],
     "qol_perf": [
       {
+        "slug": "keybind-conflict-menu",
+        "mod_id": "keybindconflictmenu",
+        "side": "client",
+        "required": true,
+        "source": "curseforge",
+        "purpose": "Choose one action when multiple active bindings share a key",
+        "url": "https://www.curseforge.com/minecraft/mc-mods/keybind-conflict-menu/files/10573170",
+        "filename": "keybindconflictmenu-neoforge-1.21.1-0.1.4.jar",
+        "sha256": "2f4a00d70414b53f5a133a1c8040de853fe4aad03b3da58f946fbf7323106fcf"
+      },
+      {
         "slug": "sodium",
         "mod_id": "sodium",
         "side": "client",
-        "required": false,
+        "required": true,
         "source": "modrinth",
-        "purpose": "区块渲染"
+        "purpose": "区块渲染",
+        "pin": "Pb3OXVqC"
+      },
+      {
+        "slug": "iris",
+        "mod_id": "iris",
+        "side": "client",
+        "required": true,
+        "source": "modrinth",
+        "purpose": "光影加载与切换",
+        "pin": "t3ruzodq"
       },
       {
         "slug": "lithium",
@@ -392,5 +413,31 @@
   "dependency_beta_fallback": {
     "gedNE4y2": "Player Animator: Better Combat / Iron’s Spells 的必要依赖，目标环境无正式版",
     "7tEfOcA7": "MezzConfig: JEI 的必要依赖，目标环境无正式版"
-  }
+  },
+  "shaders": [
+    {
+      "filename": "ComplementaryReimagined_r5.10.1.zip",
+      "url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip",
+      "size": 567666,
+      "side": "client",
+      "sha1": "7fc947d1e7032616e39d6adf8a7c5e6fc171b807",
+      "sha512": "0dd864b05e7682b7321111ffce667b7599bf61f8e99a53790a5fd6911cd16809e4b8f381b5d6b316e930e14eafafe1eb8b6e69a99c51459f931078edb224321e"
+    },
+    {
+      "filename": "ComplementaryUnbound_r5.10.1.zip",
+      "url": "https://cdn.modrinth.com/data/R6NEzAwj/versions/6R8q1g3h/ComplementaryUnbound_r5.10.1.zip",
+      "size": 567670,
+      "side": "client",
+      "sha1": "25b3b06a6101c1e401e1d4074beaa9b23fe77cc5",
+      "sha512": "a4dd92aad49c96db70c12e5958febb45aea39db9d05705b9e7cab564c3e24c7b41ed39ce900a955747f2505728198b996320117429a26854781ec47264dbad02"
+    },
+    {
+      "filename": "MakeUp-UltraFast-9.6c.zip",
+      "url": "https://cdn.modrinth.com/data/izsIPI7a/versions/ymrhTBZ7/MakeUp-UltraFast-9.6c.zip",
+      "size": 407003,
+      "side": "client",
+      "sha512": "a494d1c205aea1408fec0f9e0d29af36074bc675e12d7410f8063d1e711de0dc6e23bd2239fc488ad9d5ce42fc9b60bf2edde81a4c0ddcb078df6768339a51ba",
+      "sha1": "57b04255bfc188959785c4404c95491aebb6d28d"
+    }
+  ]
 }

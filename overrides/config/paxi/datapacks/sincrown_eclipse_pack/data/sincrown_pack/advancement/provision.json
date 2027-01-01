@@ -1,0 +1,43 @@
+{
+  "criteria": {
+    "field_arrows": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sincrown_pack:field_arrows"
+      }
+    },
+    "field_lights": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sincrown_pack:field_lights"
+      }
+    },
+    "field_processor": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sincrown_pack:field_processor"
+      }
+    },
+    "field_rations": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sincrown_pack:field_rations"
+      }
+    },
+    "field_upgrade": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sincrown_pack:field_upgrade"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "field_arrows",
+      "field_lights",
+      "field_processor",
+      "field_rations",
+      "field_upgrade"
+    ]
+  ]
+}

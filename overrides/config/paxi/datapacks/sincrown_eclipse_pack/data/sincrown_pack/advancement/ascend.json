@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "blade": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "sincrown:broken_crown_blade",
+            "components": {
+              "sincrown:ascended": true
+            }
+          }
+        ]
+      }
+    }
+  }
+}

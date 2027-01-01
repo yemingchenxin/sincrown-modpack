@@ -43,8 +43,10 @@ PRESET = {
     'key.command': 'slash', 'key.saveToolbarActivator': 'keypad.8', 'key.loadToolbarActivator': 'keypad.9',
     'key.sincrown.slot_1': 'r', 'key.sincrown.slot_2': 'v', 'key.sincrown.slot_3': 'z',
     'key.sincrown.slot_4': 'b', 'key.sincrown.tree': 'k', 'key.sincrown.greed_vault': 'h',
-    'key.sincrown.guidance': 'j', 'key.sincrown.live_stats': 'o',
+    'key.sincrown.live_stats': 'o',
     'key.irons_spellbooks.spellbook_cast': 'c', 'key.irons_spellbooks.spell_wheel': 'left.alt',
+    'iris.keybind.shaderPackSelection': 'f12', 'iris.keybind.toggleShaders': 'unknown',
+    'iris.keybind.reload': 'unknown',
     'key.irons_spellbooks.spell_bar_modifier': 'unknown',
     'keybinds.bettercombat.feint': 'x', 'key.curios.open.desc': 'g',
     'key.sophisticatedbackpacks.open_backpack': 'n',
@@ -106,7 +108,7 @@ for action in ('clearSearchBar previousSearch nextSearch quickMove transferRecip
                'toggleHideIngredientsWhenNotSearching toggleHideIngredient toggleWildcardHideIngredient').split():
     PRESET['key.jei.'+action] = 'unknown'
 GLFW.update({330: 'keypad.decimal', 331: 'keypad.divide', 332: 'keypad.multiply', 333: 'keypad.subtract'})
-PROFILE = 'version:3955\nguiScale:2\ntutorialStep:none\nchatScale:0.85\nchatWidth:0.44\nchatHeightUnfocused:0.25\n'
+PROFILE = 'version:3955\nlang:zh_cn\nguiScale:2\ntutorialStep:none\nchatScale:0.85\nchatWidth:0.44\nchatHeightUnfocused:0.25\n'
 
 def code(name):
     return ('key.' if name.startswith('mouse.') else 'key.keyboard.') + name
@@ -121,7 +123,7 @@ def scan():
     InternalKeyMappings KubeJSClientEventHandler ModKeybind ModernFixClientForge
     TrailsManager WingsManager AbilityKeybindHandler TooltipKeybinds SinCrownClient
     KeybindHandler ClientEventHandler TFKeyBinds MinimapKeyMappings XMinimapKeyMappings ControlsRegister
-    RSClientModInitializer
+    RSClientModInitializer Iris
     """.split()
     classes = {}
 
@@ -203,7 +205,7 @@ def mappings(bodies):
     for site, body in bodies.items():
         if site in ('SinCrownClient', 'TFKeyBinds', 'AllKeys', 'PonderKeybinds', 'JadeClient', 'ClientProxy'):
             prefix, names = {
-                'SinCrownClient': ('key.sincrown.', 'live_stats guidance tree greed_vault slot_1 slot_2 slot_3 slot_4'),
+                'SinCrownClient': ('key.sincrown.', 'live_stats tree greed_vault slot_1 slot_2 slot_3 slot_4'),
                 'TFKeyBinds': ('key.twilightforest.', 'red_thread_vision item_display_map_cycle zoom swap_hotbar'),
                 'AllKeys': ('create.keyinfo.', 'toolmenu toolbelt rotate_menu shift_modifier ctrl_modifier alt_modifier'),
                 'PonderKeybinds': ('key.ponder.', 'ponder'),

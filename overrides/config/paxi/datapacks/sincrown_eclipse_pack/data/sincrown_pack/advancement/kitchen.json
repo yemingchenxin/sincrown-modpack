@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "field_rations": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sincrown_pack:field_rations"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "field_rations"
+    ]
+  ]
+}

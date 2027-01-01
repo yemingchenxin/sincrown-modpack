@@ -1,0 +1,57 @@
+{
+  "criteria": {
+    "forge_broken_crown_blade": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sincrown_pack:forge_broken_crown_blade"
+      }
+    },
+    "forge_cinder_greataxe": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sincrown_pack:forge_cinder_greataxe"
+      }
+    },
+    "forge_gilded_reaper": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sincrown_pack:forge_gilded_reaper"
+      }
+    },
+    "forge_maw_cleaver": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sincrown_pack:forge_maw_cleaver"
+      }
+    },
+    "forge_shardblade_of_envy": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sincrown_pack:forge_shardblade_of_envy"
+      }
+    },
+    "forge_stasis_bow": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sincrown_pack:forge_stasis_bow"
+      }
+    },
+    "forge_thorn_whipblade": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sincrown_pack:forge_thorn_whipblade"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "forge_broken_crown_blade",
+      "forge_cinder_greataxe",
+      "forge_gilded_reaper",
+      "forge_maw_cleaver",
+      "forge_shardblade_of_envy",
+      "forge_stasis_bow",
+      "forge_thorn_whipblade"
+    ]
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "sincrown:slumber_crystal"
+    },
+    {
+      "item": "twilightforest:ironwood_ingot"
+    },
+    {
+      "item": "minecraft:bow"
+    },
+    {
+      "item": "minecraft:clock"
+    },
+    {
+      "item": "minecraft:packed_ice"
+    },
+    {
+      "item": "minecraft:diamond"
+    }
+  ],
+  "result": {
+    "id": "sincrown:stasis_bow",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ]
+}

@@ -13,6 +13,7 @@ except ImportError:
 ROOT = Path(__file__).resolve().parents[1]
 OVR = ROOT/'overrides'
 MODS = OVR/'mods'
+SHADERS = OVR/'shaderpacks'
 MAN = json.loads((ROOT/'manifests/mods.json').read_text('utf8'))
 MC = MAN['minecraft']
 API = 'https://api.modrinth.com/v2/'
@@ -22,9 +23,9 @@ LOCK = ROOT/'manifests/resolved.json'
 
 def client_config(path):
     return path.relative_to(OVR).as_posix() in {
-        'options.txt', 'config/sincrown-client.toml', 'config/xaerohud.txt', 'config/jade/jade.json',
+        'options.txt', 'config/paxi/resourcepack_load_order.json', 'config/iris.properties', 'config/sincrown-client.toml', 'config/xaerohud.txt', 'config/jade/jade.json',
         'config/irons_spellbooks-client.toml', 'config/ftbquests-client.snbt', 'kubejs/config/sincrown_keys.json'
-    } or OVR/'kubejs/client_scripts' in path.parents
+    } or OVR/'config/paxi/resourcepacks' in path.parents or SHADERS in path.parents or OVR/'kubejs/client_scripts' in path.parents
 
 def request(url, dest=None):
     for attempt in range(3):
@@ -99,14 +100,14 @@ def tree(specs):
                 raise ValueError('conflicting version pin: '+row['filename']+' -> '+dep['pin'])
     return list(found.values())
 
-def download(row):
+def download(row, directory=MODS):
     name=row['filename']
-    if Path(name).name!=name or ':' in name or not name.endswith('.jar'): raise ValueError(name)
-    target=MODS/name
+    if Path(name).name!=name or ':' in name or not name.endswith('.zip' if directory==SHADERS else '.jar'): raise ValueError(name)
+    target=directory/name
     if target.exists():
-        if digest(target)!=row['sha512']: raise ValueError('modified jar: '+name)
+        if digest(target)!=row['sha512']: raise ValueError('modified file: '+name)
         return
-    tmp=target.with_suffix('.jar.part')
+    tmp=target.with_suffix(target.suffix+'.part')
     try:
         request(row.get('url_download') or row.get('maven') or row['url'],tmp)
         if digest(tmp)!=row['sha512'] or not zipfile.is_zipfile(tmp): raise ValueError('hash/zip error: '+name)
@@ -134,9 +135,12 @@ def export(rows,local,bundle_over_mb=10.0):
     cdn_paths={MODS/r['filename'] for r in cdn_rows}
     if len(embedded)+len(cdn_paths)!=len(local)+len(rows) or embedded & cdn_paths:
         raise ValueError('duplicate or overlapping JAR paths')
+    # Shader ZIPs stay on Modrinth regardless of the JAR embedding threshold.
+    cdn_paths.update(SHADERS/r['filename'] for r in MAN['shaders'])
     index=dict(formatVersion=1,game='minecraft',versionId=MAN['version'],name=MAN['name'],dependencies={'minecraft':MC,'neoforge':MAN['neoforge']},files=[])
-    for r in sorted(cdn_rows,key=lambda a:a['filename']):
-        index['files'].append(dict(path='mods/'+r['filename'],hashes={k:r[k] for k in ('sha1','sha512')},fileSize=r['size'],downloads=[r['url']],env={k:'required' if r['side'] in ('both',k) else 'unsupported' for k in ('client','server')}))
+    for r in sorted(cdn_rows,key=lambda a:a['filename'])+MAN['shaders']:
+        folder='shaderpacks/' if r['filename'].endswith('.zip') else 'mods/'
+        index['files'].append(dict(path=folder+r['filename'],hashes={k:r[k] for k in ('sha1','sha512')},fileSize=r['size'],downloads=[r['url']],env={k:'required' if r['side'] in ('both',k) else 'unsupported' for k in ('client','server')}))
     idx=ROOT/'modrinth.index.json';put(idx,index)
     base='SinCrown-Eclipse-Pack-'+MAN['version']
     out=dist/(base+'.mrpack')
@@ -148,12 +152,13 @@ def export(rows,local,bundle_over_mb=10.0):
             if jar and MODS in path.parents and path not in embedded:
                 raise ValueError('unmanaged JAR: '+str(path))
             z.write(path,path.relative_to(ROOT).as_posix(),compress_type=zipfile.ZIP_STORED if jar else zipfile.ZIP_DEFLATED)
-    print(f'{len(cdn_rows)} CDN downloads; overrides/mods/: {len(embedded)} JARs ({len(bundled_rows)} Modrinth + {len(local)} local/CF/FTB)')
+    print(f'{len(cdn_paths)} CDN downloads; overrides/mods/: {len(embedded)} JARs ({len(bundled_rows)} Modrinth + {len(local)} local/CF/FTB)')
     for r in sorted(bundled_rows,key=lambda r:r['size'],reverse=True):
         print(f"  BUNDLED {r['filename']} ({r['size']/1024**2:.2f} MiB)")
     print('EXPORTED',out,f'({out.stat().st_size/1024**2:.2f} MiB, {out.stat().st_size} bytes)')
     server=dist/(base+'-server.zip')
     client_only={r['filename'] for r in rows if r['side']=='client'}
+    client_only.update(m['filename'] for group in MAN['groups'].values() for m in group if m['side']=='client' and 'filename' in m)
     with zipfile.ZipFile(server,'w',zipfile.ZIP_DEFLATED,compresslevel=1) as z:
         for path in sorted(OVR.rglob('*')):
             if path.is_file() and path.name not in client_only and not client_config(path):
@@ -191,7 +196,7 @@ def main():
             if len(jars)>1:raise ValueError('duplicate '+m['mod_id'])
             if jars:
                 if jars[0].name!=m['filename']:raise ValueError('expected '+m['filename'])
-                if digest(jars[0],'sha256')!=m['sha256']:raise ValueError('modified jar: '+m['filename'])
+                if digest(jars[0],'sha256')!=m['sha256']:raise ValueError('modified file: '+m['filename'])
                 local.add(jars[0])
             else:
                 print('MANUAL',m['slug'],m['url'],'-> overrides/mods/')
@@ -211,6 +216,11 @@ def main():
     if a.dry_run:return
     MODS.mkdir(exist_ok=True)
     with ThreadPoolExecutor(5) as pool:list(pool.map(download,maven+rows))
+    SHADERS.mkdir(exist_ok=True)
+    for shader in MAN['shaders']:
+        download(shader,SHADERS)
+    if set(SHADERS.iterdir())!={SHADERS/r['filename'] for r in MAN['shaders']}:
+        raise ValueError('unmanaged shader files')
     managed=local|{MODS/r['filename'] for r in rows}
     extra=set(MODS.glob('*.jar'))-managed
     if extra:raise ValueError('move stale/unmanaged jars outside mods first: '+str([i.name for i in extra]))

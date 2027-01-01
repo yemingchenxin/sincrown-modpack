@@ -1,0 +1,343 @@
+{
+  id: "5C08000000000000",
+  filename: "00_eclipse_road",
+  order_index: 0,
+  group: "",
+  default_quest_shape: "circle",
+  quest_links: [],
+  quests: [
+    {
+      id: "5C08000000000001",
+      x: -8.0,
+      y: 0.0,
+      icon: {
+        id: "sincrown:sin_altar",
+        count: 1
+      },
+      shape: "diamond",
+      tasks: [
+        {
+          id: "5C08000000000065",
+          type: "advancement",
+          advancement: "sincrown_pack:choose"
+        }
+      ],
+      rewards: []
+    },
+    {
+      id: "5C08000000000002",
+      x: -6.0,
+      y: 0.0,
+      icon: {
+        id: "minecraft:amethyst_shard",
+        count: 1
+      },
+      shape: "diamond",
+      tasks: [
+        {
+          id: "5C08000000000066",
+          type: "advancement",
+          advancement: "sincrown_pack:awaken"
+        }
+      ],
+      rewards: [],
+      dependencies: [
+        "5C08000000000001"
+      ]
+    },
+    {
+      id: "5C08000000000003",
+      x: -4.0,
+      y: 0.0,
+      icon: {
+        id: "minecraft:iron_sword",
+        count: 1
+      },
+      shape: "diamond",
+      tasks: [
+        {
+          id: "5C08000000000067",
+          type: "advancement",
+          advancement: "sincrown_pack:realms_1"
+        }
+      ],
+      rewards: [],
+      dependencies: [
+        "5C08000000000002"
+      ]
+    },
+    {
+      id: "5C08000000000004",
+      x: -2.0,
+      y: 0.0,
+      icon: {
+        id: "minecraft:blaze_powder",
+        count: 1
+      },
+      shape: "diamond",
+      tasks: [
+        {
+          id: "5C08000000000068",
+          type: "advancement",
+          advancement: "sincrown_pack:realms_2"
+        }
+      ],
+      rewards: [],
+      dependencies: [
+        "5C08000000000003"
+      ]
+    },
+    {
+      id: "5C08000000000005",
+      x: 0.0,
+      y: 0.0,
+      icon: {
+        id: "minecraft:ender_eye",
+        count: 1
+      },
+      shape: "diamond",
+      tasks: [
+        {
+          id: "5C08000000000069",
+          type: "advancement",
+          advancement: "sincrown_pack:realms_3"
+        }
+      ],
+      rewards: [],
+      dependencies: [
+        "5C08000000000004"
+      ]
+    },
+    {
+      id: "5C08000000000006",
+      x: 2.0,
+      y: 0.0,
+      icon: {
+        id: "minecraft:anvil",
+        count: 1
+      },
+      shape: "diamond",
+      tasks: [
+        {
+          id: "5C0800000000006A",
+          type: "advancement",
+          advancement: "sincrown_pack:realms_4"
+        }
+      ],
+      rewards: [],
+      dependencies: [
+        "5C08000000000005"
+      ]
+    },
+    {
+      id: "5C08000000000007",
+      x: 4.0,
+      y: 0.0,
+      icon: {
+        id: "minecraft:compass",
+        count: 1
+      },
+      shape: "diamond",
+      tasks: [
+        {
+          id: "5C0800000000006B",
+          type: "advancement",
+          advancement: "sincrown_pack:realms_5"
+        }
+      ],
+      rewards: [],
+      dependencies: [
+        "5C08000000000006"
+      ]
+    },
+    {
+      id: "5C08000000000008",
+      x: 6.0,
+      y: 0.0,
+      icon: {
+        id: "minecraft:nether_star",
+        count: 1
+      },
+      shape: "diamond",
+      tasks: [
+        {
+          id: "5C0800000000006C",
+          type: "advancement",
+          advancement: "sincrown_pack:realms_6"
+        }
+      ],
+      rewards: [],
+      dependencies: [
+        "5C08000000000007"
+      ]
+    },
+    {
+      id: "5C08000000000009",
+      x: 8.0,
+      y: 0.0,
+      icon: {
+        id: "sincrown:pride_core",
+        count: 1
+      },
+      shape: "diamond",
+      tasks: [
+        {
+          id: "5C0800000000006D",
+          type: "advancement",
+          advancement: "sincrown:defeat_lucifer"
+        }
+      ],
+      rewards: [],
+      dependencies: [
+        "5C08000000000008"
+      ]
+    },
+    {
+      id: "5C0800000000000A",
+      x: 8.0,
+      y: 2.0,
+      icon: {
+        id: "sincrown:broken_crown_blade",
+        count: 1
+      },
+      shape: "diamond",
+      tasks: [
+        {
+          id: "5C0800000000006E",
+          type: "advancement",
+          advancement: "sincrown_pack:ascend"
+        }
+      ],
+      rewards: [],
+      dependencies: [
+        "5C08000000000009"
+      ]
+    },
+    {
+      id: "5C0800000000000B",
+      x: -6.0,
+      y: -2.0,
+      icon: {
+        id: "minecraft:blaze_rod",
+        count: 1
+      },
+      shape: "circle",
+      tasks: [
+        {
+          id: "5C0800000000006F",
+          type: "advancement",
+          advancement: "sincrown_pack:cast"
+        }
+      ],
+      rewards: [],
+      dependencies: [
+        "5C08000000000002"
+      ]
+    },
+    {
+      id: "5C0800000000000C",
+      x: -6.0,
+      y: 2.0,
+      icon: {
+        id: "minecraft:bread",
+        count: 1
+      },
+      shape: "circle",
+      tasks: [
+        {
+          id: "5C08000000000070",
+          type: "advancement",
+          advancement: "sincrown_pack:provision"
+        }
+      ],
+      rewards: [],
+      dependencies: [
+        "5C08000000000002"
+      ]
+    },
+    {
+      id: "5C0800000000000D",
+      x: -4.0,
+      y: 2.0,
+      icon: {
+        id: "sincrown:shardblade_of_envy",
+        count: 1
+      },
+      shape: "circle",
+      tasks: [
+        {
+          id: "5C08000000000071",
+          type: "advancement",
+          advancement: "sincrown_pack:forge"
+        }
+      ],
+      rewards: [],
+      dependencies: [
+        "5C08000000000003"
+      ]
+    },
+    {
+      id: "5C0800000000000E",
+      x: -2.0,
+      y: -2.0,
+      icon: {
+        id: "minecraft:ender_pearl",
+        count: 1
+      },
+      shape: "circle",
+      tasks: [
+        {
+          id: "5C08000000000072",
+          type: "advancement",
+          advancement: "sincrown_pack:hunt"
+        }
+      ],
+      rewards: [],
+      dependencies: [
+        "5C08000000000003"
+      ]
+    },
+    {
+      id: "5C0800000000000F",
+      x: -4.0,
+      y: -2.0,
+      icon: {
+        id: "minecraft:shield",
+        count: 1
+      },
+      shape: "circle",
+      tasks: [
+        {
+          id: "5C08000000000073",
+          type: "advancement",
+          advancement: "sincrown_pack:link"
+        }
+      ],
+      rewards: [],
+      dependencies: [
+        "5C0800000000000B"
+      ]
+    },
+    {
+      id: "5C08000000000010",
+      x: 0.0,
+      y: -2.0,
+      icon: {
+        id: "minecraft:echo_shard",
+        count: 1
+      },
+      shape: "circle",
+      tasks: [
+        {
+          id: "5C08000000000074",
+          type: "advancement",
+          advancement: "sincrown:tri_sin_resonance"
+        }
+      ],
+      rewards: [],
+      dependencies: [
+        "5C08000000000004"
+      ]
+    }
+  ]
+}
