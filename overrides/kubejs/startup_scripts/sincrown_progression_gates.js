@@ -22,8 +22,10 @@
     const saved = server.persistentData
     saved.putBoolean('scPackCataclysm', threeCrowns || tier >= 4)
     server.runCommandSilent('function sincrown_pack:sync_tier')
+    // Rhino can retain the first const value across loop iterations.
+    let key
     for (let n = 2; n <= 4 && n <= tier; n++) {
-      const key = 'scPackAnnounced' + n
+      key = 'scPackAnnounced' + n
       if (!saved.getBoolean(key)) {
         if (oldTier < n) server.getPlayerList().broadcastSystemMessage(Chat.literal(notices[n]), false)
         saved.putBoolean(key, true)

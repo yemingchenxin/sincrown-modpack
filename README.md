@@ -1,8 +1,8 @@
-# 罪冕：蚀天 · SinCrown: Eclipse Pack v9
+# 罪冕：蚀天 · SinCrown: Eclipse Pack v9.1
 
 首次导入默认使用简体中文（`lang:zh_cn`）。Paxi 自动加载 `config/paxi/resourcepacks/sincrown_zh`，补充 JEI、FTB 任务与队伍、Xaero 地图等模组的翻译。已有实例可在游戏内选择简体中文，将该目录复制到实例的同名路径并重启游戏，无需覆盖个人 `options.txt`。
 
-正式版 **v9** · 罪冕 **0.9.0**（协议 15）。客户端与服务端同时升级，先备份旧世界。旧世界检查 `serverconfig/sincrown-server.toml`，设 `crownDominance = true` 并重启。
+正式版 **v9.1** · 罪冕 **0.9.0**（协议 15）。客户端与服务端同时升级，先备份旧世界。旧世界检查 `serverconfig/sincrown-server.toml`，设 `crownDominance = true` 并重启。
 
 F6 打开首页「蚀天之路」，沿十个菱形从选途走到断冠升华。圆形节点是支线：军需、铸兵、猎王能永久改变个人施法与接击。旧档可在章节列表选择首页，选途、觉醒和世界记录自动补记，制作、击杀与接击需亲自完成。通关六个不同罪域，在王座献三枚诏印挑战路西法。暮色、灾变、铁魔法首领提供主途径材料；JEI 查看七条替代铸兵配方及军需配方。跨维度罪种默认开启，村民、宠物与命名生物也可能被替换，服主可以关闭 `sinSeedEnabled`。详见[平衡表](BALANCING.md)。
 
@@ -18,7 +18,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · 64 位 **Java 21**。一至四�
 
 ## 直接开始
 
-1. 在 Prism Launcher 创建实例 → 导入；Modrinth App 创建实例 → 从文件导入；PCL2 / HMCL 使用支持 Modrinth 格式的版本，将 `dist/SinCrown-Eclipse-Pack-v9.mrpack` 拖入或选择导入整合包。选择 Java 21。**当前脚本默认导出 51 个 CDN 下载项（含 3 款光影），内嵌 10 个 JAR**：灾变、机械动力、Simply Swords、Iron's Spells 'n Spellbooks，以及罪冕、FTB 三件套、暮色森林和 Keybind Conflict Menu。启动器无需再单独下载这四个大模组。若不识别 `.mrpack`，手动新建 1.21.1 / NeoForge 21.1.268 隔离实例，退出后将本工程**已拉取完成**的 `overrides/` 内全部目录和 `options.txt`直接复制到游戏目录，不要多套一层 `overrides`。
+1. 在 Prism Launcher 创建实例 → 导入；Modrinth App 创建实例 → 从文件导入；PCL2 / HMCL 使用支持 Modrinth 格式的版本，将 `dist/SinCrown-Eclipse-Pack-v9.1.mrpack` 拖入或选择导入整合包。选择 Java 21。**当前脚本默认导出 51 个 CDN 下载项（含 3 款光影），内嵌 10 个 JAR**：灾变、机械动力、Simply Swords、Iron's Spells 'n Spellbooks，以及罪冕、FTB 三件套、暮色森林和 Keybind Conflict Menu。启动器无需再单独下载这四个大模组。若不识别 `.mrpack`，手动新建 1.21.1 / NeoForge 21.1.268 隔离实例，退出后将本工程**已拉取完成**的 `overrides/` 内全部目录和 `options.txt`直接复制到游戏目录，不要多套一层 `overrides`。
 2. **客户端和服务端默认都包含[暮色森林 4.8.3345（CurseForge 官方文件）](https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest/files/7797302)。** HMCL 联机时房主与朋友分别导入同一份新版 `.mrpack`，无需额外放入 JAR。请新建隔离实例以免混用。世界达到位阶 II 后可进入暮色森林。
 3. 初始配置关闭可选 Sound Physics 下载，保留六域原始立体声。若要装目标版本下的测试版，见下方开关。新实例自带下表预设；旧实例请在「选项 → 控制 → 按键」逐项调整，保留自己的画面和音量设置。
 4. 进入生存世界，核对《罪冕启示录》与 FTB 任务书各一本、四份鸡蛋三明治。启示录由主模组发放，其他物资按世界和 UUID 记一次。FTB 任务书在 `config/ftbquests/quests/lang/zh_cn.snbt`，非中文客户端也回退到中文。手动勾选是实践清单；击杀、世界里程碑和三罪共鸣以实际进度判定。
@@ -50,7 +50,7 @@ Minecraft **1.21.1** · NeoForge **21.1.268** · 64 位 **Java 21**。一至四�
 |任务书切章、缩放、搜索|Ctrl + 左右、Ctrl + 上下、Ctrl + 小键盘除号|
 |精妙背包排序、神化比较装备|F10、右 Shift|
 
-**推荐新建 v9 实例再迁移世界。** 旧版 `options.txt` 和配置会覆盖新版布局。需要保留个人设置时，先备份，在关游戏后只合并新版的 `key_` 行和 GUI、聊天参数，原文件保留唯一 `version:3955` 行。同步 `config/` 中的 `sincrown-client.toml`、`xaerohud.txt`、`jade/jade.json`、`irons_spellbooks-client.toml` 和 `ftbquests-client.snbt`。不要直接复制旧 `config/`。服务端不含上述客户端预设。
+**推荐新建 v9.1 实例再迁移世界。** 旧版 `options.txt` 和配置会覆盖新版布局。需要保留个人设置时，先备份，在关游戏后只合并新版的 `key_` 行和 GUI、聊天参数，原文件保留唯一 `version:3955` 行。同步 `config/` 中的 `sincrown-client.toml`、`xaerohud.txt`、`jade/jade.json`、`irons_spellbooks-client.toml` 和 `ftbquests-client.snbt`。不要直接复制旧 `config/`。服务端不含上述客户端预设。
 
 GUI 默认缩放 2，技能栏靠左，Jade 避开 Boss 条，右上角保留药水、地图和坐标；战力面板默认战斗时显示，空间不足时轮显或让位给战斗快报。`Shift+O` 切换战力显示，单按 `O` 查术语。关闭原版移动教学弹窗，进入世界后按 F6 查看任务。为避免一次按键触发多个操作，任务编辑、JEI 作弊及部分重复鼠标快捷键不预绑；**JEI 查配方和用途请用逗号、句号或鼠标侧键**。
 
@@ -76,7 +76,7 @@ GUI 默认缩放 2，技能栏靠左，Jade 避开 Boss 条，右上角保留药
 ## 联机与开服
 
 1. 在独立空目录，用 Java 21 执行 `java -jar neoforge-21.1.268-installer.jar --installServer`，安装器从 NeoForge 官方获取。Windows 执行 `run.bat`，Linux 用 `sh run.sh`。首次生成 EULA 后自行阅读并同意才继续。停服。
-2. 解压 `dist/SinCrown-Eclipse-Pack-v9-server.zip` 到该目录，`mods/`、`config/`、`defaultconfigs/`、`kubejs/` 与启动脚本同级。ZIP 已排除客户端专用 JAR，不含 Java 或加载器。两端已内置相同版本的暮色森林。启动后使用相同版本客户端加入，FTB Teams 建队。
+2. 解压 `dist/SinCrown-Eclipse-Pack-v9.1-server.zip` 到该目录，`mods/`、`config/`、`defaultconfigs/`、`kubejs/` 与启动脚本同级。ZIP 已排除客户端专用 JAR，不含 Java 或加载器。两端已内置相同版本的暮色森林。启动后使用相同版本客户端加入，FTB Teams 建队。
 3. 新世界使用 `defaultconfigs/sincrown-server.toml`，已有世界先备份，停服同步到 `<世界>/serverconfig/sincrown-server.toml`，按实例实际配置核对。TOML 和 startup 脚本需重启；数据包与 server 脚本可 `/reload`。不要将测试调阶命令用于正式世界。
 4. 测试档 OP（等级 2）检查 `/datapack list enabled`、`/sincrown tier get`、`/scoreboard players get #tier sc_world`、`/sincrown stats`。用 `/sincrown tier set 2`、`4`、`1` 检验门禁、公告与降阶；已通关任意三域时灾变仍开放。进度不可逆，标签随当前位阶变化。检查 `logs/latest.log`、KubeJS 启动及服务脚本日志。静态验收不替代实际开服测试。
 

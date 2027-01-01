@@ -104,9 +104,11 @@
     const old = previous
     previous = items
     if (!old) player.displayClientMessage(Text.of('§bEsc → 模组按键 §7查看整合包操作'), false)
+    // Rhino reuses the loop scope across slots.
+    let message
     for (let i = 0; i < items.length; i++) {
       if (old && old[i] === items[i]) continue
-      const message = hint(items[i], i === 1)
+      message = hint(items[i], i === 1)
       if (!message || (last[message] && ticks - last[message] < 600)) continue
       last[message] = ticks
       player.displayClientMessage(Text.of('§b' + message), true)
